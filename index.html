@@ -408,7 +408,163 @@ html{scrollbar-width:none;-ms-overflow-style:none}
   </div>
  </div>
 </header>
+<!-- HYPER TOPUP | Memorial Announcement -->
+<div class="hyper-memorial" id="hyperMemorial" dir="rtl" role="region" aria-label="إعلان ودعاء">
+  <div class="memorial-track">
+    <div class="memorial-message">
+      <span class="memorial-icon" aria-hidden="true">🕊️</span>
+      <span class="memorial-text">
+        لا تنسوا ضحايا حادث الطريق الدائري من دعائكم، نسأل الله أن يرحم المتوفين ويغفر لهم، ويشفي المصابين، ويلهم أهلهم الصبر والسلوان.
+      </span>
+    </div>
 
+    <div class="memorial-message" aria-hidden="true">
+      <span class="memorial-icon" aria-hidden="true">🕊️</span>
+      <span class="memorial-text">
+        لا تنسوا ضحايا حادث الطريق الدائري من دعائكم، نسأل الله أن يرحم المتوفين ويغفر لهم، ويشفي المصابين، ويلهم أهلهم الصبر والسلوان.
+      </span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .hyper-memorial,
+  .hyper-memorial *,
+  .hyper-memorial *::before,
+  .hyper-memorial *::after {
+    box-sizing: border-box;
+  }
+
+  .hyper-memorial {
+    position: relative;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 0;
+    overflow: hidden;
+    background: linear-gradient(100deg, #0c1321 0%, #172238 50%, #0c1321 100%);
+    border-top: 1px solid rgba(222, 190, 112, 0.35);
+    border-bottom: 1px solid rgba(222, 190, 112, 0.35);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.16);
+  }
+
+  .memorial-track {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    width: max-content;
+    will-change: transform;
+    animation: hyperMemorialScrollRtl 42s linear infinite;
+  }
+
+  .memorial-message {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 10px;
+    padding-inline-end: 56px;
+    white-space: nowrap;
+    color: #e9edf5;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.75;
+    letter-spacing: 0;
+  }
+
+  .memorial-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    line-height: 1;
+    filter: drop-shadow(0 0 6px rgba(229, 196, 119, 0.28));
+  }
+
+  .hyper-memorial:hover .memorial-track,
+  .hyper-memorial:focus-within .memorial-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes hyperMemorialScrollRtl {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(50%, 0, 0);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hyper-memorial {
+      min-height: 46px;
+      padding: 9px 0;
+    }
+
+    .memorial-message {
+      gap: 8px;
+      padding-inline-end: 40px;
+      font-size: 12.5px;
+    }
+
+    .memorial-icon {
+      font-size: 16px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hyper-memorial {
+      justify-content: center;
+      padding: 10px 14px;
+    }
+
+    .memorial-track {
+      width: 100%;
+      justify-content: center;
+      animation: none;
+      transform: none;
+    }
+
+    .memorial-message[aria-hidden="true"] {
+      display: none;
+    }
+
+    .memorial-message {
+      white-space: normal;
+      text-align: center;
+      padding-inline-end: 0;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    const memorialBar = document.getElementById('hyperMemorial');
+    if (!memorialBar) return;
+
+    // تاريخ انتهاء ظهور البنر (بتوقيت مصر +02:00)
+    const expiryTimestamp = new Date('2026-12-02T23:59:59+02:00').getTime();
+
+    function removeIfExpired() {
+      if (Date.now() >= expiryTimestamp) {
+        memorialBar.remove();
+        return true;
+      }
+      return false;
+    }
+
+    if (removeIfExpired()) return;
+
+    const timerId = window.setInterval(function () {
+      if (removeIfExpired()) {
+        window.clearInterval(timerId);
+      }
+    }, 30000);
+  })();
+</script>
+  
 <div class="page">
 
 <main class="main">
