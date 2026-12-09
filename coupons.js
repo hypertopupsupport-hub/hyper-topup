@@ -51,7 +51,16 @@ const GLOBAL_COUPONS = {
     type: 'percent', value: 10, maxDiscount: 20,
     minPrice: 49, game: 'PUBG MOBILE'
   },
-
+'PUBG-MAX-2026-1': {
+    type: 'percent',
+    value: 10,
+    maxDiscount: 50,
+    minPrice: 49,
+    game: 'PUBG MOBILE',
+    startsAt: '2026-12-09',
+    expires: '2026-12-19',
+    oncePerUser: true
+}, 
   // =========================
   // FREE FIRE
   // =========================
