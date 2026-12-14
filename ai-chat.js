@@ -6,7 +6,7 @@
       position:fixed;z-index:9990;direction:rtl;font-family:Cairo,system-ui,sans-serif;color:var(--tx);
       left:max(14px,calc((100vw - 520px)/2 + 14px));bottom:calc(112px + env(safe-area-inset-bottom,0px))}
     #htai *{box-sizing:border-box}
-    #htai button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+    :where(#htai button){font:inherit;color:inherit;cursor:pointer;border:0;background:none}
     #htai :focus-visible{outline:2px solid var(--g2);outline-offset:2px}
     .htai-fab{position:relative;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;
       background:radial-gradient(circle at 30% 25%,#1b2542,#0a0f1f 70%);
@@ -28,7 +28,11 @@
       height: 100dvh !important;
       max-width: none !important;
       max-height: none !important;
-      display: none;
+      display: flex;
+      visibility: hidden;
+      opacity: 0;
+      transform: translate3d(0,28px,0);
+      transition: opacity .22s ease, transform .22s ease, visibility 0s .22s;
       flex-direction: column;
       overflow: hidden;
       border-radius: 0 !important;
@@ -37,14 +41,31 @@
       z-index: 999999 !important;
       box-shadow: none !important;
     }
-    .htai-panel.open{
-      display: flex !important;
-      animation: htin .25s cubic-bezier(.2,.8,.2,1);
-    }
-    @keyframes htin{
-      from{ opacity: 0; transform: scale(.97); }
-      to{ opacity: 1; transform: scale(1); }
-    }
+    .htai-panel.open{visibility:visible;opacity:1;transform:none;transition:opacity .22s ease,transform .22s ease}
+    html.htai-lock,html.htai-lock body{overflow:hidden!important}
+    .htai-ask{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:24px;background:rgba(3,6,14,.86);visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .3s}
+    .htai-ask.show{visibility:visible;opacity:1;transition:opacity .3s}
+    .htai-box{position:relative;width:100%;max-width:330px;padding:2px;border-radius:28px;background:linear-gradient(135deg,#ffe8a0,#9c691c 35%,#27305a 65%,#f4c95d);transform:translateY(24px) scale(.95);transition:transform .25s ease-out;box-shadow:0 25px 70px rgba(0,0,0,.7),0 0 45px rgba(244,201,93,.25)}
+    .show .htai-box{transform:none}
+    .htai-in{position:relative;display:grid;gap:11px;padding:26px 20px 18px;border-radius:26px;text-align:center;background:radial-gradient(circle at 50% 0,#27305a,#0d1327 65%)}
+    .htai-orb{justify-self:center;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;font-size:34px;background:#0a0f1f;box-shadow:0 0 0 2px var(--g),0 0 30px rgba(244,201,93,.5);animation:htfloat 1.2s ease-in-out 2}
+    .htai-orb span{display:block;animation:htwave 1.2s ease-in-out 2}
+    .htai-in b{font-size:19px;font-weight:800;color:var(--g2)}
+    .htai-in small{font-size:13px;color:var(--mu);margin-bottom:6px}
+    .htai-in button{padding:13px;border-radius:15px;font-weight:800;font-size:14px;transition:transform .15s}
+    .htai-in button:active{transform:scale(.95)}
+    .show .htai-in button{animation:htrise .45s .15s both}
+    .show #htaiKeep{animation-delay:.23s}.show #htaiBack{animation-delay:.31s}
+    #htaiEnd{position:relative;overflow:hidden;color:#1a1204;background:linear-gradient(135deg,#ffe8a0,#f4c95d 55%,#c8922e);box-shadow:0 6px 20px rgba(244,201,93,.35)}
+    #htaiEnd:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:htshine 1.4s .5s 2}
+    #htaiKeep{border:1px solid rgba(244,201,93,.45);background:rgba(244,201,93,.08)}
+    #htaiBack{color:var(--mu)}
+    @keyframes htspin{to{transform:rotate(360deg)}}
+    @keyframes htfloat{50%{transform:translateY(-7px)}}
+    @keyframes htwave{0%,60%,100%{transform:none}70%,90%{transform:rotate(18deg)}80%{transform:rotate(-12deg)}}
+    @keyframes htrise{from{opacity:0;transform:translateY(18px)}}
+    @keyframes htshine{60%,100%{left:130%}}
+    @media(prefers-reduced-motion:reduce){.htai-ask,.htai-ask *,.htai-ask *:before,.htai-ask *:after{animation:none!important;transition:none!important}}
     .htai-head{
       padding-top: calc(env(safe-area-inset-top, 0px) + 16px) !important;
       display:flex;align-items:center;gap:11px;padding:14px 14px 13px;background:linear-gradient(135deg,rgba(244,201,93,.16),rgba(244,201,93,.02));border-bottom:1px solid rgba(244,201,93,.2)
@@ -105,7 +126,6 @@
       justify-content: center;
       gap: 6px;
       font-weight: 600;
-      letter-spacing: 0.3px;
     }
     .htai-sec b {
       color: #ffe8a0;
@@ -125,7 +145,7 @@
       <section class="htai-panel" id="htaiPanel" role="dialog" aria-label="مساعد HYPER TOPUP الذكي">
         <header class="htai-head">
           <div class="htai-av"><svg viewBox="0 0 48 48"><use href="#htaiBot"/></svg></div>
-          <div class="htai-ttl"><b>مساعد HYPER <i>AI</i></b><small style="color: #ffaa00;">غير مستقر · قد يتأخر في الرد</small></div>
+          <div class="htai-ttl"><b>مساعد HYPER <i>AI</i></b><small>متصل الآن</small></div>
           <button class="htai-ib" id="htaiFull" aria-label="فتح المحادثة الكاملة" title="المحادثة الكاملة"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
           <button class="htai-ib" id="htaiX" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </header>
@@ -134,7 +154,7 @@
           <textarea id="htaiIn" rows="1" placeholder="اكتب سؤالك هنا..." aria-label="رسالتك"></textarea>
           <button class="htai-send" id="htaiSend" aria-label="إرسال" disabled><svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button>
         </div>
-        <div class="htai-sec"><span>⚡</span> Powered by <b>HYPER TOPUP AI</b></div>
+        <div class="htai-sec"><span>✦</span> <b>HYPER TOPUP</b> · خدمة تليق بيك</div>
       </section>
       <button class="htai-fab ping" id="htaiFab" aria-label="افتح المساعد الذكي" aria-expanded="false">
         <svg viewBox="0 0 48 48"><use href="#htaiBot"/></svg><span class="htai-on"></span><span class="htai-badge" id="htaiBadge">0</span>
@@ -156,9 +176,9 @@
 
   // 3. تشغيل وظائف الشات والـ Crisp تلقائياً
   window.$crisp = window.$crisp || [];
-  window.CRISP_WEBSITE_ID = "0316b84d-cdc3-41b7-b06d-1b7a44f2b524";
+  window.CRISP_WEBSITE_ID = "7e04fa28-732f-4ddd-a477-0a8c165b684a";
   window.CRISP_RUNTIME_CONFIG = { locale: "ar" };
-  if(!document.getElementById('crisp-script')) {
+  if(!document.querySelector('script[src="https://client.crisp.chat/l.js"]')) {
     var s = document.createElement("script");
     s.id = 'crisp-script';
     s.src = "https://client.crisp.chat/l.js"; s.async = 1;
@@ -219,6 +239,10 @@
   var RISK=/(كلمة\s*(ال)?(سر|مرور)|باسورد|password|otp|كود\s*(ال)?تحقق)/i;
   function submit(text){
     text=(text||"").trim(); if(!text) return;
+    if(navigator.onLine===false){
+      pending.push(text); netBar("مفيش إنترنت. رسالتك محفوظة وهتتبعت لوحدها لما النت يرجع.");
+      return;
+    }
     clear(".htai-topics,.htai-card");
     add("u",text);
     if(RISK.test(text)){ var n=document.createElement("div"); n.className="htai-note"; n.textContent="تنبيه: لا ترسل كلمة سر أو كود تحقق، نحن لا نحتاجهما أبداً.";
@@ -258,15 +282,60 @@
     else { add("a","أهلاً بيك في **HYPER TOPUP** 👋\nأنا مساعدك الذكي، متاح 24/7. أتابع طلبك، وأجاوبك على الدفع والأسعار، وأستقبل طلب أي لعبة جديدة.",Date.now(),true); topics(); }
   }
 
+  // فحص استقرار النت (قياس فعلي + حالة الاتصال)
+  var pending=[], bad=0, checking=false;
+  var bar=document.createElement("div"); bar.className="htai-note htai-net"; bar.setAttribute("role","status"); bar.style.display="none";
+  panel.insertBefore(bar,log);
+  function netBar(t){ bar.textContent=t||""; bar.style.display=t?"block":"none"; }
+  var WEAK="⚠️ النت عندك ضعيف أو مش مستقر، الرسائل ممكن تتأخر.";
+  function checkNet(){
+    if(!panel.classList.contains("open")||document.hidden||checking) return;
+    if(navigator.onLine===false) return netBar("مفيش اتصال بالإنترنت.");
+    checking=true;
+    var start=Date.now(), ctl=new AbortController(), t=setTimeout(function(){ctl.abort();},6000);
+    function done(ok){
+      clearTimeout(t); checking=false;
+      var c=navigator.connection, slow=!ok||Date.now()-start>2500||(c&&/2g/.test(c.effectiveType));
+      bad=slow?bad+1:0;
+      if(navigator.onLine===false) return;
+      netBar(bad>=2?WEAK:"");
+      if(bad===1) setTimeout(checkNet,1500);
+    }
+    fetch(location.pathname+"?netcheck="+start,{method:"HEAD",cache:"no-store",signal:ctl.signal}).then(function(){done(true);},function(){done(false);});
+  }
+  setInterval(checkNet,20000);
+  window.addEventListener("offline",function(){ if(panel.classList.contains("open")) netBar("مفيش اتصال بالإنترنت."); });
+  window.addEventListener("online",function(){ bad=0; netBar(""); setTimeout(function(){ pending.splice(0).forEach(submit); checkNet(); },2000); });
+
+  var TOUCH=window.matchMedia("(pointer:coarse)").matches;
   function openPanel(){
     panel.classList.add("open"); fab.setAttribute("aria-expanded","true"); fab.classList.remove("ping");
-    unread=0; badge.classList.remove("show"); tip.classList.remove("show"); down(); setTimeout(function(){inp.focus();},120);
+    unread=0; badge.classList.remove("show"); tip.classList.remove("show"); down(); document.documentElement.classList.add("htai-lock"); setTimeout(checkNet,300); if(!TOUCH) setTimeout(function(){inp.focus();},250);
   }
-  function closePanel(){ panel.classList.remove("open"); fab.setAttribute("aria-expanded","false"); fab.focus(); }
+  function closePanel(){ if(document.activeElement) document.activeElement.blur(); document.documentElement.classList.remove("htai-lock"); ask.classList.remove("show"); panel.classList.remove("open"); fab.setAttribute("aria-expanded","false"); if(!TOUCH) fab.focus(); }
+
+  // رسالة التأكيد قبل قفل الشات
+  var ask=document.createElement("div"); ask.className="htai-ask";
+  ask.innerHTML='<div class="htai-box" role="alertdialog" aria-label="تأكيد الإغلاق"><div class="htai-in"><div class="htai-orb" aria-hidden="true"><span>👋</span></div><b>هل تريد إنهاء المحادثة؟</b><small>يسعدنا دايماً نخدمك في HYPER TOPUP</small><button type="button" id="htaiEnd">نعم، إنهاء المحادثة</button><button type="button" id="htaiKeep">إغلاق مع حفظ المحادثة</button><button type="button" id="htaiBack">رجوع للمحادثة</button></div></div>';
+  panel.appendChild(ask);
+  function askClose(){
+    inp.blur();
+    if(!hist.some(function(h){return h.r==="u";})) return closePanel();
+    ask.classList.add("show"); $("htaiBack").focus();
+  }
+  function endChat(){
+    pending=[]; netBar(""); hist=[]; unread=0; badge.classList.remove("show"); showTyping(false);
+    try{localStorage.removeItem(KEY);}catch(e){}
+    C(["do","session:reset"]); C(["do","chat:hide"]);
+    log.innerHTML=""; boot(); closePanel();
+  }
+  $("htaiEnd").onclick=endChat;
+  $("htaiKeep").onclick=closePanel;
+  $("htaiBack").onclick=function(){ ask.classList.remove("show"); if(!TOUCH) inp.focus(); };
   
-  fab.onclick=function(){ panel.classList.contains("open")?closePanel():openPanel(); };
-  $("htaiX").onclick=closePanel;
-  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&panel.classList.contains("open")) closePanel(); });
+  fab.onclick=function(){ panel.classList.contains("open")?askClose():openPanel(); };
+  $("htaiX").onclick=askClose;
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&panel.classList.contains("open")){ ask.classList.contains("show")?ask.classList.remove("show"):askClose(); } });
   inp.addEventListener("input",function(){ send.disabled=!inp.value.trim(); inp.style.height="auto"; inp.style.height=Math.min(inp.scrollHeight,110)+"px"; });
   inp.addEventListener("keydown",function(e){ if(e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); go(); } });
   send.onclick=go;
