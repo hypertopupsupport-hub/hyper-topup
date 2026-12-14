@@ -3,7 +3,7 @@
   "type": "rest",
   "schedule": {
     "enabled": true,
-    "from": "22:45",
+    "from": "00:10",
     "to": "08:30"
   }
 }
