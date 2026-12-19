@@ -7,13 +7,16 @@ width:calc(100% - 20px)!important;max-width:560px!important;
 height:74px!important;
 bottom:calc(20px + env(safe-area-inset-bottom))!important;
 padding:8px 10px!important;border-radius:36px!important;
-display:grid!important;grid-template-columns:repeat(3,1fr)!important;direction:rtl;
+display:grid!important;grid-template-columns:repeat(4,1fr)!important;direction:rtl;
 background:rgba(16,22,40,.42)!important;
 -webkit-backdrop-filter:blur(26px) saturate(1.8)!important;
 backdrop-filter:blur(26px) saturate(1.8)!important;
 border:1px solid rgba(255,255,255,.16)!important;
 box-shadow:0 12px 32px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.2),0 0 0 1px rgba(244,201,93,.1)!important;
-transform:none!important;opacity:1!important;transition:none!important;
+transform:none!important;opacity:1!important;transition:opacity .25s ease,transform .25s ease!important;
+}
+nav.bottom-nav.nav-hidden{
+display:none!important;
 }
 nav.bottom-nav .nav-item{
 position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -47,6 +50,7 @@ animation:orbBreathe 3s ease-in-out infinite;
 var TABS=[
 {href:'index.html',id:'nav-home',label:'الرئيسية',svg:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>'},
 {href:'all-products.html',id:'nav-products',label:'المنتجات',svg:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>'},
+{href:'wallet.html',id:'nav-wallet',label:'الرصيد',svg:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>'},
 {href:'account_1.html',id:'nav-account',label:'الحساب',svg:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'}
 ];
 
@@ -56,7 +60,7 @@ document.querySelectorAll('nav.bottom-nav,.bottom-nav,.nav-glow').forEach(functi
 var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
 
 var page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
-var activeHref=page==='index.html'?'index.html':(page==='account_1.html'?'account_1.html':'all-products.html');
+var activeHref=page==='index.html'?'index.html':(page==='wallet.html'?'wallet.html':(page==='account_1.html'?'account_1.html':'all-products.html'));
 
 var nav=document.createElement('nav');nav.className='bottom-nav';
 nav.innerHTML='<span class="dock-glow" aria-hidden="true"></span>'+TABS.map(function(t){
@@ -64,10 +68,21 @@ return '<a href="'+t.href+'" class="nav-item" id="'+t.id+'"><svg class="nav-icon
 }).join('');
 document.body.appendChild(nav);
 
+var sp=null;
 if(page!=='index.html'){
-var sp=document.createElement('div');sp.setAttribute('aria-hidden','true');
+sp=document.createElement('div');sp.setAttribute('aria-hidden','true');
 sp.style.height='110px';document.body.appendChild(sp);
 }
+
+window.hideBottomNav=function(){
+  nav.classList.add('nav-hidden');
+  if(sp) sp.style.height='24px';
+};
+window.showBottomNav=function(){
+  nav.classList.remove('nav-hidden');
+  if(sp) sp.style.height='110px';
+  place(current,false);
+};
 
 var orb=nav.querySelector('.dock-glow');
 var items=[].slice.call(nav.querySelectorAll('.nav-item'));
