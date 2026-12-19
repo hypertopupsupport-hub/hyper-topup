@@ -1,9 +1,9 @@
 {
-  "maintenance": true,
+  "maintenance": false,
   "type": "rest",
   "schedule": {
     "enabled": true,
-    "from": "22:25",
+    "from": "00:10",
     "to": "08:30"
   }
 }
