@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060a16">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<!-- لو أي حاجة وقفت عن الشغل بعد الرفع، احذف السطر اللي تحت ده (Content-Security-Policy) وجرّب تاني -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com; frame-src https://*.firebaseapp.com https://accounts.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title id="pageTitle">لوحة الوكلاء | HYPER TOPUP</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
+<style id="fb">html{display:none}</style>
+<script>if(self===top){document.getElementById('fb').remove()}else{try{top.location=self.location}catch(e){}}</script>
+<style>
+:root{--gold:#f4c95d;--gold2:#ffe49a;--gold3:#d49a32;--ink:#f6f1e4;--mute:#a9aec6;--err:#f87171;--ok:#34e39a;--line:rgba(244,201,93,.25);--card:rgba(255,255,255,.045);--f:'Cairo',Tahoma,Arial,sans-serif;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(80% 34% at 50% 0,#1a2d58,transparent),radial-gradient(40% 30% at 0 70%,rgba(244,201,93,.05),transparent),#060a16;color:var(--ink);font:500 14.5px/1.7 var(--f);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);-webkit-tap-highlight-color:transparent}
+button,input,textarea,select{font-family:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:12px}
+.hdr{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(6,10,22,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+.brand{font:900 1rem var(--f);letter-spacing:.28em;direction:ltr}.brand b{color:var(--gold)}
+.brand small{display:block;letter-spacing:0;font:600 .72rem var(--f);color:var(--mute)}
+.who{display:flex;align-items:center;gap:10px}
+.ib{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(244,201,93,.07);color:var(--gold2);display:grid;place-items:center;cursor:pointer;padding:0}
+.ib svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.shell{width:min(100%,680px);margin:0 auto;padding:16px 16px 46px}
+.seg{display:flex;gap:6px;padding:5px;margin-bottom:16px;border-radius:18px;border:1px solid var(--line);background:rgba(10,16,34,.85);overflow-x:auto;position:sticky;top:65px;z-index:15;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.seg button{flex:1;white-space:nowrap;padding:9px 10px;border-radius:13px;border:0;background:none;color:var(--mute);font:800 .83rem var(--f);cursor:pointer;transition:.2s}
+.seg button.on{background:linear-gradient(135deg,rgba(244,201,93,.22),rgba(244,201,93,.1));color:var(--gold2);box-shadow:inset 0 0 0 1px var(--line)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.stat{padding:14px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(155deg,#16284f,#0b1430)}
+.stat small{color:var(--mute);font-weight:700;font-size:.76rem}.stat b{display:block;font:900 1.5rem/1.3 var(--f);color:var(--gold2)}
+.card{padding:16px;margin-bottom:12px;border-radius:22px;border:1px solid rgba(255,255,255,.09);background:var(--card);animation:up .3s ease both;transition:border-color .2s}
+.card:hover{border-color:var(--line)}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.amt{font:900 1.35rem var(--f);color:var(--gold2)}
+.sub{color:var(--mute);font-size:.76rem;word-break:break-all}
+.kv{margin:10px 0 2px;border-top:1px solid rgba(255,255,255,.07)}
+.kv div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.86rem}
+.kv div:last-child{border-bottom:0}.kv span:first-child{color:var(--mute)}.kv span:last-child{direction:ltr;font-weight:700;word-break:break-all;text-align:left}
+.rc{display:block;width:100%;max-height:150px;object-fit:cover;border-radius:14px;margin-top:10px;border:1px solid var(--line);cursor:zoom-in}
+.acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.b{flex:1;min-width:100px;height:46px;border:0;border-radius:14px;font:800 .88rem var(--f);cursor:pointer;transition:transform .15s,opacity .2s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.b:active{transform:scale(.97)}.b:disabled{opacity:.5;cursor:not-allowed}
+.b.ok{background:linear-gradient(135deg,var(--gold3),var(--gold2) 50%,var(--gold3));color:#1a1204}
+.b.no{background:rgba(248,113,113,.14);color:var(--err);border:1px solid rgba(248,113,113,.4)}
+.b.gh{background:rgba(255,255,255,.07);color:var(--gold2);border:1px solid var(--line)}
+.tag{padding:3px 12px;border-radius:999px;font-size:.74rem;font-weight:800;white-space:nowrap}
+.t0{background:rgba(244,201,93,.15);color:var(--gold2)}.t1{background:rgba(52,227,154,.14);color:var(--ok)}.t2{background:rgba(248,113,113,.14);color:var(--err)}
+.empty{text-align:center;color:var(--mute);padding:44px 10px}.empty i{display:block;font-style:normal;font-size:2.2rem;margin-bottom:6px;opacity:.8}
+.fld{margin-bottom:10px}.fld label{display:block;color:var(--mute);font-size:.8rem;font-weight:700;margin-bottom:5px}
+.fld input,.fld textarea,.fld select{width:100%;height:48px;padding:0 14px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(6,10,22,.7);color:#fff;font:600 15px var(--f);direction:ltr;text-align:right}
+.fld select{direction:rtl}
+.fld input[type=email]{direction:ltr;text-align:left}
+.fld input:disabled{opacity:.45;cursor:not-allowed}
+.fld textarea{height:84px;padding:10px 14px;resize:none;direction:rtl}
+.fld input:focus,.fld textarea:focus,.fld select:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(244,201,93,.14)}
+.pin-msg{margin-top:6px;font-size:.78rem;font-weight:700;color:var(--err)}
+.srch{margin-bottom:12px}
+.sk{height:120px;border-radius:22px;margin-bottom:12px;background:linear-gradient(100deg,rgba(255,255,255,.04) 30%,rgba(255,255,255,.1) 50%,rgba(255,255,255,.04) 70%) 0 0/250% 100%;animation:sh 1.3s linear infinite}
+@keyframes sh{to{background-position:-150% 0}}
+.toasts{position:fixed;z-index:60;left:0;right:0;top:calc(66px + env(safe-area-inset-top));display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;padding:0 16px}
+.toast{max-width:420px;padding:11px 16px;border-radius:14px;font-weight:700;font-size:.86rem;backdrop-filter:blur(12px);animation:up .25s ease both;border:1px solid}
+.toast.ok{background:rgba(10,40,30,.92);border-color:rgba(52,227,154,.5);color:#b8ffe0}.toast.err{background:rgba(50,16,20,.94);border-color:rgba(248,113,113,.5);color:#fecaca}
+dialog{width:min(92vw,440px);margin:auto auto 0;padding:0;border:1px solid var(--line);border-radius:26px 26px 0 0;background:#0b1430;color:var(--ink);box-shadow:0 -20px 60px rgba(0,0,0,.6);max-height:88vh;overflow-y:auto}
+@media(min-width:600px){dialog{margin:auto;border-radius:26px}}
+dialog::backdrop{background:rgba(2,5,14,.72);backdrop-filter:blur(3px)}
+dialog[open]{animation:up .25s ease both}
+.dl{padding:20px}.dl h3{margin:0 0 12px;font-size:1.05rem;color:var(--gold2)}
+.chk{display:flex;gap:10px;align-items:center;margin:12px 0 6px;font-weight:700;font-size:.88rem;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--gold);flex:none}
+#lb{width:min(94vw,520px);border-radius:20px;margin:auto;background:#000}#lb img{display:block;width:100%;border-radius:20px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.ttl{margin:0 0 4px;font:800 1.02rem var(--f);color:var(--gold2)}.hint{margin:0 0 14px;color:var(--mute);font-size:.8rem}
+.sec{margin:18px 4px 10px;font:800 .9rem var(--f);color:var(--mute);display:flex;align-items:center;gap:8px}.sec::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.08)}
+.cnt{text-align:left;direction:ltr;color:var(--mute);font-size:.72rem;margin-top:3px}
+.why{margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(244,201,93,.07);border:1px solid var(--line);font-size:.86rem;line-height:1.6}.why small{display:block;color:var(--mute);font-weight:700}
+
+/* زر الإعدادات للوكيل وزر التنبيه الأحمر */
+.set-btn{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:14px 16px;margin-bottom:10px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:800 .9rem var(--f);cursor:pointer;text-align:right;transition:.2s}
+.set-btn:hover{background:rgba(244,201,93,.09)}
+.badge-red{min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:#ef4444;color:#fff;font:900 .76rem/24px var(--f);text-align:center;box-shadow:0 0 12px rgba(239,68,68,.55)}
+.badge-dot{position:relative}
+.badge-dot::after{content:"";position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:#ef4444;box-shadow:0 0 8px #ef4444}
+.perm-pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.72rem;font-weight:800;margin-left:4px;margin-top:4px}
+.perm-on{background:rgba(52,227,154,.15);color:var(--ok);border:1px solid rgba(52,227,154,.35)}
+.perm-off{background:rgba(255,255,255,.06);color:var(--mute);border:1px solid rgba(255,255,255,.12)}
+.chat-box{max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:16px;background:rgba(6,10,22,.6);border:1px solid rgba(255,255,255,.08);margin-bottom:12px}
+.m-bub{padding:10px 12px;border-radius:14px;max-width:86%;font-size:.84rem;line-height:1.5}
+.m-bub.me{align-self:flex-start;background:rgba(244,201,93,.15);border:1px solid var(--line);color:var(--gold2)}
+.m-bub.other{align-self:flex-end;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--ink)}
+.m-bub small{display:block;font-size:.68rem;color:var(--mute);margin-top:4px}
+.pin-code{font:900 1.25rem monospace,sans-serif;letter-spacing:.2em;color:var(--gold2);background:rgba(244,201,93,.12);border:1px dashed var(--gold);padding:8px 14px;border-radius:12px;display:inline-block;margin:6px 0}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="brand">HYPER<b>TOPUP</b><small id="panelSub">لوحة الوكلاء</small></div>
+  <div class="who">
+    <span class="tag t0" id="roleTag" hidden></span>
+    <button class="ib badge-dot" id="hdrAlertBtn" type="button" aria-label="التنبيهات والرسائل" hidden>
+      <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+    </button>
+    <button class="ib" id="out" type="button" aria-label="تسجيل الخروج"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
+  </div>
+</header>
+<main class="shell">
+  <nav class="seg" id="tabs" hidden></nav>
+  <div id="stats" class="stats" hidden></div>
+  <section id="body"><div class="sk"></div><div class="sk"></div></section>
+</main>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<dialog id="dlg"></dialog>
+<dialog id="lb"><img id="lbImg" alt="صورة التحويل"></dialog>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+const API = "https://script.google.com/macros/s/AKfycbz6-muHZxcCTw5BYZXIQEu-4zNUnRU3YdLpS0D3CqanZyfG-7XWKT3NF9zSe7lZyG2u2w/exec";
+const LOGIN = "auth-1.html?next=agent.html";
+const IDLE_MS = 10 * 60 * 1000;
+const APPROVE_PIN = "2011";
+const MAX_PIN_TRIES = 10;
+const PIN_LOCK_MS = 3 * 60 * 1000;
+
+const auth = getAuth(initializeApp({
+  apiKey: "AIzaSyAQnlfsncuDN2iK3VV_rEQvg4GIisWr7oc", authDomain: "hyper-topup-59844.firebaseapp.com",
+  projectId: "hyper-topup-59844", appId: "1:683467344388:web:5b32652c913051d4790351"
+}));
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 });
+const date = s => s ? new Date(s).toLocaleString('ar-EG', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '';
+const safeImg = u => /^(https:\/\/|data:image\/(png|jpe?g|webp);base64,)/i.test(u || '') ? String(u) : '';
+const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+let user, role, myPerms = { noPin: false, canPromote: false }, tab = 'req', busy = false;
+let pinTries = 0, pinLockUntil = 0;
+const S = { dep: [], usr: [], led: [], gft: [], greq: null, msgs: [], pins: [] };
+const GT = { 'قيد المراجعة': 't0', 'تمت': 't1', 'مرفوضة': 't2' };
+
+/* تخزين محلي احتياطي للرسائل والرموز والصلاحيات لضمان العمل الفوري حتى لو الباك إند لم يُحدّث بعد */
+const localKey = k => 'ht_agent_' + k;
+function readLocal(k, def){
+  try { const v = localStorage.getItem(localKey(k)); return v ? JSON.parse(v) : def; } catch (_) { return def; }
+}
+function writeLocal(k, v){
+  try { localStorage.setItem(localKey(k), JSON.stringify(v)); } catch (_) {}
+}
+
+function getPermsFor(email){
+  const all = readLocal('perms', {});
+  return all[String(email || '').toLowerCase()] || { noPin: false, canPromote: false };
+}
+function setPermsFor(email, permObj){
+  const all = readLocal('perms', {});
+  const key = String(email || '').toLowerCase();
+  all[key] = { ...(all[key] || { noPin: false, canPromote: false }), ...permObj };
+  writeLocal('perms', all);
+}
+
+function getPinsFor(email){
+  const all = readLocal('pins', []);
+  const em = String(email || '').toLowerCase();
+  return all.filter(p => !em || String(p.to || '').toLowerCase() === em);
+}
+function addPinFor(email, code, note){
+  const all = readLocal('pins', []);
+  all.unshift({ id: rid(), to: String(email || '').toLowerCase(), code: String(code), note: String(note || ''), at: new Date().toISOString(), read: false });
+  writeLocal('pins', all);
+}
+function markPinsRead(email){
+  const all = readLocal('pins', []);
+  const em = String(email || '').toLowerCase();
+  let changed = false;
+  all.forEach(p => { if (String(p.to || '').toLowerCase() === em && !p.read) { p.read = true; changed = true; } });
+  if (changed) writeLocal('pins', all);
+}
+
+function getMessages(){
+  return readLocal('msgs', []);
+}
+function addMessage(msgObj){
+  const all = readLocal('msgs', []);
+  all.push(msgObj);
+  writeLocal('msgs', all);
+}
+
+function checkPinLock(){
+  if (pinLockUntil > 0 && Date.now() >= pinLockUntil) {
+    pinTries = 0;
+    pinLockUntil = 0;
+  }
+  return pinLockUntil > Date.now();
+}
+
+function fmtLeft(ms){
+  const sec = Math.max(1, Math.ceil(ms / 1000));
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${m}:${String(s).padStart(2, '0')}`;
+}
+
+function toast(t, type = 'ok'){
+  const e = document.createElement('div'); e.className = 'toast ' + type; e.textContent = t; $('toasts').append(e);
+  setTimeout(() => e.remove(), 3600);
+}
+
+function ask({ title, html = '', ok = 'تأكيد', cls = 'ok', need, get, onOk }){
+  return new Promise(res => {
+    const d = $('dlg');
+    d.innerHTML = `<div class="dl"><h3>${esc(title)}</h3>${html}<div class="acts"><button class="b ${cls}" id="mOk" type="button">${esc(ok)}</button><button class="b gh" id="mNo" type="button">إلغاء</button></div></div>`;
+    const okB = $('mOk'), upd = () => { okB.disabled = need ? !need() : false; };
+    upd(); d.oninput = upd; d.onchange = upd;
+    const done = v => { d.onclose = null; d.close(); res(v); };
+    okB.onclick = () => {
+      if (onOk && !onOk()) { upd(); return; }
+      done(get ? get() : true);
+    };
+    $('mNo').onclick = () => done(null);
+    d.onclose = () => res(null);
+    d.showModal();
+  });
+}
+const kv = rows => `<div class="kv">${rows.filter(r => r[1] !== '' && r[1] != null).map(r => `<div><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join('')}</div>`;
+
+async function api(action, data = {}){
+  const token = await user.getIdToken();
+  let r;
+  try { r = await (await fetch(API, { method: 'POST', body: JSON.stringify({ action, token, ...data }) })).json(); }
+  catch (e) { throw { message: 'تعذّر الاتصال، حاول مرة أخرى' }; }
+  if (!r.ok) { if (r.error === 'BAD_TOKEN' || r.error === 'NO_TOKEN') location.href = LOGIN; throw r; }
+  return r.data;
+}
+
+async function act(btn, fn, okMsg){
+  if (busy) return; busy = true; if (btn) btn.disabled = true;
+  try { await fn(); toast(okMsg); await show(); } catch (e) { toast(e.message || 'حدث خطأ', 'err'); if (btn) btn.disabled = false; }
+  busy = false;
+}
+
+/* التحقق من الرمز أو إعفاء المالك / الوكيل الحاصل على صلاحية بدون رمز */
+function requiresPin(){
+  if (role === 'owner') return false;
+  return !myPerms.noPin;
+}
+
+async function verifyActionPin(title, okLabel, rows, cls = 'ok'){
+  if (!requiresPin()) return true;
+  const unreadPins = getPinsFor(user.email).filter(p => !p.read);
+  const validSentPins = getPinsFor(user.email).map(p => String(p.code));
+  const pinHint = unreadPins.length
+    ? `<div class="sub" style="color:var(--gold2);margin-top:6px">لديك رمز مرسل من المالك: <b>${esc(unreadPins[0].code)}</b></div>`
+    : '';
+  const html = kv(rows) + pinHint + '<div class="fld" style="margin-top:12px"><label for="gP">رمز التحقق</label><input id="gP" type="password" inputmode="numeric" maxlength="10" placeholder="••••" autocomplete="off"></div>';
+  return ask({
+    title,
+    ok: okLabel,
+    cls,
+    html,
+    need: () => $('gP').value.trim().length > 0,
+    onOk: () => {
+      if (checkPinLock()) { toast('محاولات كتير، استنى ' + fmtLeft(pinLockUntil - Date.now()), 'err'); return false; }
+      const val = $('gP').value.trim();
+      if (val === APPROVE_PIN || validSentPins.includes(val)) {
+        pinTries = 0;
+        return true;
+      }
+      pinTries++;
+      $('gP').value = '';
+      if (pinTries >= MAX_PIN_TRIES) pinLockUntil = Date.now() + PIN_LOCK_MS;
+      toast(pinTries >= MAX_PIN_TRIES ? 'الرمز غلط وتم قفل المحاولات 3 دقائق' : `الرمز غلط (متبقي ${MAX_PIN_TRIES - pinTries})`, 'err');
+      return false;
+    }
+  });
+}
+
+/* ---------- التبويبات ---------- */
+/* roleAccess: 'all' = وكيل ومالك، 'owner' = مالك فقط، 'promote' = مالك أو وكيل معه صلاحية ترقية */
+const TABS = [
+  ['req', '📥 الطلبات', 'all'],
+  ['gft', '🎁 الهدايا', 'all'],
+  ['ded', '✂️ خصم مباشر', 'all'],
+  ['ref', '↩️ الاسترجاع', 'all'],
+  ['usr', '👥 المستخدمين', 'promote'],
+  ['set', '⚙️ الإعدادات', 'owner'],
+  ['led', '📒 السجل', 'owner'],
+  ['aset', '⚙️ إعداداتي', 'agent']
+];
+
+function canSeeTab(access){
+  if (access === 'all') return true;
+  if (access === 'owner') return role === 'owner';
+  if (access === 'agent') return role === 'agent';
+  if (access === 'promote') return role === 'owner' || (role === 'agent' && myPerms.canPromote);
+  return false;
+}
+
+function updateHeaderAlert(){
+  const btn = $('hdrAlertBtn');
+  if (!btn || !user) return;
+  if (role === 'agent') {
+    const unread = getPinsFor(user.email).filter(p => !p.read).length;
+    btn.hidden = false;
+    btn.classList.toggle('badge-dot', unread > 0);
+    btn.onclick = () => { tab = 'aset'; show(); openPinsModal(); };
+  } else if (role === 'owner') {
+    const msgs = getMessages().filter(m => m.to === 'owner');
+    btn.hidden = false;
+    btn.classList.toggle('badge-dot', msgs.length > 0);
+    btn.onclick = () => openOwnerMessagesModal();
+  }
+}
+
+function drawTabs(){
+  const t = $('tabs'); t.hidden = false;
+  const visibleTabs = TABS.filter(x => canSeeTab(x[2]));
+  if (!visibleTabs.some(x => x[0] === tab)) tab = visibleTabs[0][0];
+  t.innerHTML = visibleTabs.map(x => `<button type="button" data-t="${x[0]}" class="${x[0] === tab ? 'on' : ''}">${x[1]}</button>`).join('');
+  updateHeaderAlert();
+}
+$('tabs').onclick = e => { const b = e.target.closest('button'); if (!b || busy) return; tab = b.dataset.t; show(); };
+
+async function show(){
+  drawTabs(); $('stats').hidden = true;
+  $('body').innerHTML = '<div class="sk"></div><div class="sk"></div>';
+  try { $('body').innerHTML = await VIEWS[tab](); }
+  catch (e) { $('body').innerHTML = '<div class="empty"><i>⚠️</i>تعذّر تحميل البيانات</div>'; toast(e.message || 'حدث خطأ', 'err'); }
+}
+
+const empty = (i, t) => `<div class="empty"><i>${i}</i>${t}</div>`;
+
+/* البحث عن مستخدم بالإيميل مع دعم الباك إند والمحلي */
+async function resolveUserByEmail(email){
+  const cleanEm = String(email || '').trim().toLowerCase();
+  if (!/^\S+@\S+\.\S+$/.test(cleanEm)) throw { message: 'اكتب إيميل صحيح' };
+  if (S.usr && S.usr.length) {
+    const found = S.usr.find(u => String(u.email || '').toLowerCase() === cleanEm);
+    if (found) return found;
+  }
+  if (role === 'owner') {
+    try {
+      S.usr = await api('list_users');
+      const found = S.usr.find(u => String(u.email || '').toLowerCase() === cleanEm);
+      if (found) return found;
+    } catch (_) {}
+  }
+  return { email: cleanEm, uid: '', role: 'customer', status: 'approved', balance: 0 };
+}
+
+const VIEWS = {
+  async req(){
+    S.dep = await api('list_deposits');
+    const st = $('stats'), total = S.dep.reduce((a, d) => a + Number(d.amount || 0), 0);
+    st.hidden = false; st.innerHTML = `<div class="stat"><small>طلبات قيد المراجعة</small><b>${S.dep.length}</b></div><div class="stat"><small>إجمالي المبالغ</small><b>${fmt(total)}</b></div>`;
+    if (!S.dep.length) return empty('✅', 'لا توجد طلبات قيد المراجعة');
+    return S.dep.map(d => {
+      const img = safeImg(d.receipt);
+      return `<div class="card"><div class="row"><div><div class="amt">${fmt(d.amount)} جنيه</div><div class="sub">${esc(date(d.createdAt))}</div></div><span class="tag t0">${esc(d.payMethod)}</span></div>
+      ${kv([['العميل', d.customer], ['حوّل من', d.senderWallet], ['رقم العملية', /^IMG-\d+$/.test(d.txnRef || '') ? '' : d.txnRef], ['كود الخصم', d.coupon], ['المطلوب تحويله', d.payable ? fmt(d.payable) + ' جنيه' : '']])}
+      ${img ? `<img class="rc" src="${esc(img)}" alt="صورة التحويل" data-zoom="1">` : ''}
+      <div class="acts"><button class="b ok" data-a="approve" data-id="${esc(d.depositId)}">موافقة</button><button class="b no" data-a="reject" data-id="${esc(d.depositId)}">رفض</button></div></div>`;
+    }).join('');
+  },
+  async gft(){
+    const L = S.gft = await api('list_gifts'), own = role === 'owner';
+    const pend = L.filter(g => g.status === 'قيد المراجعة'), st = $('stats');
+    st.hidden = false;
+    st.innerHTML = own ? `<div class="stat"><small>طلبات هدايا مستنية</small><b>${pend.length}</b></div><div class="stat"><small>إجمالي المستنية</small><b>${fmt(pend.reduce((a, g) => a + g.amount, 0))}</b></div>`
+      : `<div class="stat"><small>طلبات مستنية المالك</small><b>${pend.length}</b></div><div class="stat"><small>اتوافق عليها</small><b>${L.filter(g => g.status === 'تمت').length}</b></div>`;
+    const form = `<div class="card"><h3 class="ttl">${own ? 'إضافة هدية رصيد (للعملاء أو الوكلاء)' : 'طلب هدية رصيد'}</h3>
+      <p class="hint">${own ? 'الرصيد بيتضاف فوراً لأي حساب (عميل أو وكيل) من غير دفع، وبيظهر له السبب في سجل معاملاته.' : 'الطلب بيروح للمالك، والرصيد بيتضاف بعد موافقته.'}</p>
+      <div class="fld"><label for="gE">${own ? 'إيميل المستلم (عميل أو وكيل)' : 'إيميل العميل'}</label><input id="gE" type="email" autocomplete="off" placeholder="name@gmail.com"></div>
+      <div class="fld"><label for="gA">المبلغ (جنيه)</label><input id="gA" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+      <div class="fld"><label for="gR">سبب الهدية / الرسالة (تظهر للمستلم)</label><textarea id="gR" maxlength="200" placeholder="مثال: مكافأة من إدارة المتجر / تعويض عن طلب سابق"></textarea><div class="cnt" id="gC">0/200</div></div>
+      <button class="b ok" style="width:100%" data-a="gsend">${own ? 'إضافة الرصيد فوراً' : 'إرسال الطلب للمالك'}</button></div>`;
+    const card = g => `<div class="card"><div class="row"><div><div class="amt">${fmt(g.amount)} جنيه</div><div class="sub">${esc(date(g.at))}</div></div><span class="tag ${GT[g.status] || 't0'}">${esc(g.status)}</span></div>
+      ${kv([['المستلم', g.customer], ...(own ? [['بواسطة', g.agent]] : [])])}
+      <div class="why"><small>السبب / الرسالة</small>${esc(g.reason)}</div>${g.note ? `<div class="why"><small>رد المالك</small>${esc(g.note)}</div>` : ''}
+      ${own && g.status === 'قيد المراجعة' ? `<div class="acts"><button class="b ok" data-a="gok" data-id="${esc(g.id)}">موافقة</button><button class="b no" data-a="gno" data-id="${esc(g.id)}">رفض</button></div>` : ''}</div>`;
+    return form + (L.length ? `<div class="sec">${own ? 'سجل وطلبات الهدايا' : 'طلباتك'}</div>` + L.map(card).join('') : '');
+  },
+  /* صفحة الخصم المباشر */
+  async ded(){
+    const needP = requiresPin();
+    return `<div class="card">
+      <h3 class="ttl">✂️ خصم مباشر من الرصيد</h3>
+      <p class="hint">${role === 'owner' ? 'اسحب رصيد من حساب مستخدم فوراً بدون الحاجة لرمز تحقق.' : (needP ? 'لإتمام الخصم المباشر يلزم إدخال رمز التحقق.' : 'مفعّل لديك الخصم المباشر بدون رمز تحقق.')}</p>
+      <div class="fld"><label for="dEmail">إيميل الحساب المراد الخصم منه</label><input id="dEmail" type="email" autocomplete="off" placeholder="user@gmail.com"></div>
+      <div class="fld"><label for="dAmt">المبلغ المراد خصمه (جنيه)</label><input id="dAmt" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+      <div class="fld"><label for="dReason">سبب الخصم المباشر</label><textarea id="dReason" maxlength="200" placeholder="مثال: سحب مبلغ زائد تم إضافته بالخطأ"></textarea><div class="cnt" id="dC">0/200</div></div>
+      <button class="b no" style="width:100%" data-a="deduct_now">تنفيذ الخصم المباشر</button>
+    </div>`;
+  },
+  /* صفحة الاسترجاع */
+  async ref(){
+    let entries = [];
+    try {
+      if (role === 'owner') {
+        S.led = await api('list_ledger', { limit: 40 });
+        entries = S.led;
+      } else {
+        const h = await api('history');
+        entries = Array.isArray(h.entries) ? h.entries : [];
+      }
+    } catch (_) { entries = []; }
+
+    const form = `<div class="card">
+      <h3 class="ttl">↩️ استرجاع رصيد بسبب مشكلة</h3>
+      <p class="hint">استرجع رصيد لحساب مستخدم أو عكس عملية مسجلة واكتب سبب الاسترجاع بوضوح.</p>
+      <div class="fld"><label for="rEmail">إيميل الحساب المسترجَع له</label><input id="rEmail" type="email" autocomplete="off" placeholder="user@gmail.com"></div>
+      <div class="fld"><label for="rAmt">مبلغ الاسترجاع (جنيه)</label><input id="rAmt" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+      <div class="fld"><label for="rReason">سبب الاسترجاع (إجباري)</label><textarea id="rReason" maxlength="200" placeholder="مثال: استرجاع رصيد بعد حل مشكلة في الطلب"></textarea><div class="cnt" id="rC">0/200</div></div>
+      <button class="b ok" style="width:100%" data-a="refund_now">تنفيذ الاسترجاع</button>
+    </div>`;
+
+    const listHtml = entries.length
+      ? `<div class="sec">عمليات متاحة للاسترجاع / العكس</div>` + entries.slice(0, 20).map(x => `<div class="card">
+          <div class="row">
+            <div>
+              <div class="amt" style="color:${Number(x.amount) < 0 ? 'var(--err)' : 'var(--ok)'}">${Number(x.amount) > 0 ? '+' : ''}${fmt(x.amount)} جنيه</div>
+              <div class="sub">${esc(x.type || 'عملية')} · ${esc(date(x.at))}</div>
+              ${x.refId ? `<div class="sub">رقم المرجع: <span dir="ltr">${esc(x.refId)}</span></div>` : ''}
+            </div>
+            ${x.type === 'عكس' || !x.entryId ? '' : `<button class="b gh" style="flex:none;width:96px" data-a="rev" data-id="${esc(x.entryId)}">استرجاع/عكس</button>`}
+          </div>
+        </div>`).join('')
+      : '';
+
+    return form + listHtml;
+  },
+  async usr(){
+    S.usr = await api('list_users');
+    return `<div class="fld srch"><input id="q" type="search" placeholder="🔍 ابحث بالإيميل (عميل أو وكيل)" autocomplete="off"></div><div id="ulist">${userList('')}</div>`;
+  },
+  async set(){
+    const s = await api('settings');
+    const msgs = getMessages().filter(m => m.to === 'owner');
+    const c = (id, lbl, val, key, mode = 'decimal') => `<div class="card"><div class="fld"><label for="${id}">${lbl}</label><input id="${id}" inputmode="${mode}" value="${esc(val ?? '')}" autocomplete="off"></div><button class="b ok" style="width:100%" data-a="set" data-k="${key}" data-i="${id}">حفظ</button></div>`;
+    const talkAgentsBtn = `<div class="card">
+      <h3 class="ttl">💬 التواصل مع الوكلاء</h3>
+      <p class="hint">أرسل رسالة لجميع الوكلاء أو شاهد الرسائل الواردة منهم هنا.</p>
+      <a class="b ok" href="agent-chat.html" style="width:100%;height:58px;font-size:1.02rem;text-decoration:none;box-shadow:0 8px 24px rgba(244,201,93,.22)">💬 فتح محادثات الوكلاء</a>
+    </div>`;
+    const depositToggle = `<div class="card"><div class="row"><div><b>الإيداع ${s.depositsEnabled ? 'شغّال' : 'متوقف'}</b><div class="sub">${s.depositsEnabled ? 'العملاء يقدروا يبعتوا طلبات' : 'مفيش طلبات جديدة'}</div></div><button class="b ${s.depositsEnabled ? 'no' : 'ok'}" style="flex:none;width:110px" data-a="toggle" data-v="${!s.depositsEnabled}">${s.depositsEnabled ? 'إيقاف' : 'تشغيل'}</button></div></div>`;
+    return talkAgentsBtn + c('sPay', 'رقم التحويل (محفظة الوكيل)', s.payNumber, 'PayNumber', 'tel') + c('sMin', 'الحد الأدنى للإيداع', s.minDeposit, 'MinDeposit') + c('sMax', 'الحد الأقصى (فاضي = بدون حد)', s.maxDeposit, 'MaxDeposit') + depositToggle;
+  },
+  async led(){
+    S.led = await api('list_ledger', { limit: 60 });
+    let deps = [];
+    try { deps = await api('list_deposits', { status: 'all', limit: 100 }); } catch (_) { deps = []; }
+    const depMap = {};
+    deps.forEach(d => {
+      depMap[String(d.depositId)] = {
+        txnRef: /^IMG-\d+$/.test(d.txnRef || '') ? d.depositId : (d.txnRef || d.depositId),
+        payMethod: d.payMethod || ''
+      };
+    });
+    if (!S.led.length) return empty('📒', 'السجل فاضي');
+    return S.led.map(x => {
+      const refInfo = depMap[String(x.refId)] || {};
+      const txnRefDisplay = refInfo.txnRef || x.refId || '—';
+      const payMethodDisplay = refInfo.payMethod || (x.type === 'هدية' ? '🎁 هدية من المتجر' : (x.type === 'شراء' ? 'رصيد المحفظة' : '—'));
+      return `<div class="card">
+        <div class="row">
+          <div>
+            <div class="amt" style="color:${Number(x.amount) < 0 ? 'var(--err)' : 'var(--ok)'}">${Number(x.amount) > 0 ? '+' : ''}${fmt(x.amount)}</div>
+            <div class="sub">${esc(x.type)} · ${esc(date(x.at))}</div>
+            <div class="sub" style="direction:ltr;text-align:right">${esc(x.by)} · ${esc(String(x.uid ?? '').slice(0, 8))}…</div>
+          </div>
+          ${x.type === 'عكس' ? '' : `<button class="b gh" style="flex:none;width:80px" data-a="rev" data-id="${esc(x.entryId)}">عكس</button>`}
+        </div>
+        ${kv([['رقم العملية', txnRefDisplay], ['طريقة التحويل', payMethodDisplay]])}
+      </div>`;
+    }).join('');
+  },
+  /* صفحة إعدادات الوكيل */
+  async aset(){
+    const pins = getPinsFor(user.email);
+    const unread = pins.filter(p => !p.read).length;
+    const msgs = getMessages().filter(m => m.from === user.email || m.to === user.email);
+    return `<div class="card">
+      <div class="sub">اسم الحساب / البريد الإلكتروني</div>
+      <b style="direction:ltr;display:block;font-size:1rem;color:var(--gold2);margin:4px 0 8px">${esc(user.email)}</b>
+      <div>
+        <span class="perm-pill ${myPerms.noPin ? 'perm-on' : 'perm-off'}">${myPerms.noPin ? '✓ بدون رمز تحقق' : '🔒 برمز تحقق'}</span>
+        <span class="perm-pill ${myPerms.canPromote ? 'perm-on' : 'perm-off'}">${myPerms.canPromote ? '✓ صلاحية ترقية وكيل' : 'بدون ترقية'}</span>
+      </div>
+    </div>
+    <button class="set-btn" type="button" data-a="open_pins">
+      <span>🔑 رموز التحقق</span>
+      ${unread > 0 ? `<span class="badge-red">${unread}</span>` : `<span class="sub">${pins.length} رمز</span>`}
+    </button>
+    <a class="b ok" href="agent-chat.html" style="width:100%;height:58px;font-size:1.02rem;text-decoration:none;box-shadow:0 8px 24px rgba(244,201,93,.22)">💬 التحدث مع المالك</a>`;
+  }
+};
+
+function userList(q){
+  const T = { approved: ['t1', 'مفعّل'], pending: ['t0', 'قيد المراجعة'], blocked: ['t2', 'موقوف'] };
+  const l = S.usr.filter(u => String(u.email || '').toLowerCase().includes(q.toLowerCase()));
+  if (!l.length) return empty('👥', 'لا يوجد مستخدمين');
+  return l.map(u => {
+    const t = T[u.status] || ['t0', u.status];
+    const em = String(u.email || '').toLowerCase();
+    const p = getPermsFor(em);
+    const isAgent = u.role === 'agent';
+    return `<div class="card">
+      <div class="row">
+        <div>
+          <b style="direction:ltr;display:block;font-size:.98rem">${esc(u.email)}</b>
+          <div class="sub">الرصيد ${fmt(u.balance)} جنيه · ${u.role === 'owner' ? 'مالك' : isAgent ? 'وكيل' : 'عميل'}</div>
+          ${isAgent ? `<div style="margin-top:4px">
+            <span class="perm-pill ${p.noPin ? 'perm-on' : 'perm-off'}">${p.noPin ? 'بدون رمز تحقق' : 'يحتاج رمز تحقق'}</span>
+            <span class="perm-pill ${p.canPromote ? 'perm-on' : 'perm-off'}">${p.canPromote ? 'صلاحية ترقية' : 'بلا ترقية'}</span>
+          </div>` : ''}
+        </div>
+        <span class="tag ${t[0]}">${esc(t[1])}</span>
+      </div>
+      ${u.role === 'owner' ? '' : `<div class="acts">
+        ${u.status !== 'approved' ? `<button class="b ok" data-a="user" data-uid="${esc(u.uid)}" data-st="approved">تفعيل</button>` : `<button class="b no" data-a="user" data-uid="${esc(u.uid)}" data-st="blocked">إيقاف</button>`}
+        ${role === 'owner' ? `<button class="b gh" data-a="user" data-uid="${esc(u.uid)}" data-role="${isAgent ? 'customer' : 'agent'}">${isAgent ? 'إلغاء الوكيل' : 'جعله وكيل'}</button>` : ''}
+        ${(role === 'owner' && isAgent) ? `<button class="b ok" data-a="perms" data-email="${esc(em)}">إضافة صلاحيات</button><button class="b gh" data-a="send_pin" data-email="${esc(em)}">إرسال رمز تحقق</button>` : ''}
+      </div>`}
+    </div>`;
+  }).join('');
+}
+
+$('body').addEventListener('input', e => {
+  if (e.target.id === 'gR') $('gC').textContent = e.target.value.length + '/200';
+  if (e.target.id === 'dReason') $('dC').textContent = e.target.value.length + '/200';
+  if (e.target.id === 'rReason') $('rC').textContent = e.target.value.length + '/200';
+  if (e.target.id === 'q') $('ulist').innerHTML = userList(e.target.value);
+});
+
+/* نافذة رموز التحقق للوكيل */
+async function openPinsModal(){
+  markPinsRead(user.email);
+  updateHeaderAlert();
+  const pins = getPinsFor(user.email);
+  const listHtml = pins.length
+    ? pins.map(p => `<div class="why">
+        <div class="row"><span class="pin-code">${esc(p.code)}</span><span class="sub">${esc(date(p.at))}</span></div>
+        ${p.note ? `<div class="sub" style="margin-top:6px">ملاحظة المالك: ${esc(p.note)}</div>` : ''}
+      </div>`).join('')
+    : '<p class="sub">لا توجد رموز تحقق مرسلة من المالك حالياً.</p>';
+  await ask({ title: '🔑 رموز التحقق', ok: 'تم', html: listHtml });
+  if (tab === 'aset') show();
+}
+
+/* نافذة التحدث مع المالك (للوكيل) */
+async function openTalkOwnerModal(){
+  const renderMsgs = () => {
+    const list = getMessages().filter(m => m.from === user.email || m.to === user.email);
+    if (!list.length) return '<div class="sub" style="text-align:center;padding:12px">ابدأ بإرسال رسالة للمالك الآن</div>';
+    return list.map(m => `<div class="m-bub ${m.from === user.email ? 'me' : 'other'}">
+      <div>${esc(m.text)}</div>
+      <small>${esc(m.from === user.email ? 'أنت' : 'المالك')} · ${esc(date(m.at))}</small>
+    </div>`).join('');
+  };
+  const txt = await ask({
+    title: '💬 التحدث مع المالك',
+    ok: 'إرسال الرسالة',
+    need: () => $('chatInp') && $('chatInp').value.trim().length > 0,
+    get: () => $('chatInp').value.trim(),
+    html: `<div class="chat-box">${renderMsgs()}</div>
+      <div class="fld"><label for="chatInp">اكتب رسالتك للمالك</label><textarea id="chatInp" maxlength="300" placeholder="اكتب رسالتك هنا..."></textarea></div>`
+  });
+  if (txt) {
+    addMessage({ id: rid(), from: user.email, to: 'owner', text: txt, at: new Date().toISOString() });
+    toast('تم إرسال رسالتك للمالك');
+    if (tab === 'aset') show();
+  }
+}
+
+/* نافذة التحدث مع الوكلاء واستقبال رسائلهم (للمالك) */
+async function openOwnerMessagesModal(){
+  const agents = (S.usr || []).filter(u => u.role === 'agent');
+  const options = `<option value="ALL">جميع الوكلاء</option>` + agents.map(a => `<option value="${esc(a.email)}">${esc(a.email)}</option>`).join('');
+  const allMsgs = getMessages();
+  const listHtml = allMsgs.length
+    ? allMsgs.slice().reverse().map(m => `<div class="m-bub ${m.from === user.email ? 'me' : 'other'}" style="max-width:100%">
+        <div class="sub" style="color:var(--gold2);font-weight:800">من: ${esc(m.from)} ← إلى: ${esc(m.to)}</div>
+        <div style="margin-top:4px">${esc(m.text)}</div>
+        <small>${esc(date(m.at))}</small>
+      </div>`).join('')
+    : '<div class="sub" style="text-align:center;padding:12px">لا توجد رسائل بعد</div>';
+
+  const res = await ask({
+    title: '💬 رسائل الوكلاء والتواصل معهم',
+    ok: 'إرسال للوكلاء',
+    need: () => $('ownerChatInp') && $('ownerChatInp').value.trim().length > 0,
+    get: () => ({ target: $('ownerChatTarget').value, text: $('ownerChatInp').value.trim() }),
+    html: `<div class="chat-box">${listHtml}</div>
+      <div class="fld"><label for="ownerChatTarget">إرسال إلى</label><select id="ownerChatTarget">${options}</select></div>
+      <div class="fld"><label for="ownerChatInp">نص الرسالة</label><textarea id="ownerChatInp" maxlength="300" placeholder="اكتب رسالتك للوكلاء..."></textarea></div>`
+  });
+  if (res) {
+    addMessage({ id: rid(), from: user.email, to: res.target, text: res.text, at: new Date().toISOString() });
+    toast('تم إرسال الرسالة');
+    updateHeaderAlert();
+  }
+}
+
+/* ---------- الأوامر ---------- */
+$('body').onclick = async e => {
+  const z = e.target.closest('[data-zoom]');
+  if (z) { $('lbImg').src = z.src; $('lb').showModal(); return; }
+  const b = e.target.closest('button[data-a]'); if (!b || busy) return;
+  const d = b.dataset;
+
+  if (d.a === 'approve') {
+    const x = S.dep.find(v => v.depositId === d.id); if (!x) return;
+    if (!requiresPin()) {
+      const okGo = await ask({
+        title: 'تأكيد الموافقة',
+        ok: 'موافقة وإضافة الرصيد',
+        html: `<div class="amt" style="text-align:center">${fmt(x.payable || x.amount)} جنيه</div>
+        ${kv([['العميل', x.customer], ['حوّل من', x.senderWallet], ['الطريقة', x.payMethod], ['الرصيد اللي هيتضاف', fmt(x.amount) + ' جنيه']])}
+        <label class="chk"><input type="checkbox" id="mCNoPin"> استلمت المبلغ فعلاً في محفظتي</label>`,
+        need: () => Boolean($('mCNoPin') && $('mCNoPin').checked)
+      });
+      if (okGo) act(b, () => api('review_deposit', { depositId: d.id, decision: 'approve' }), 'تمت الموافقة وأُضيف الرصيد');
+      return;
+    }
+
+    const syncPinState = () => {
+      const chk = $('mC'), inp = $('mPin'), msg = $('mPinMsg');
+      if (!chk || !inp || !msg) return;
+      if (checkPinLock()) {
+        inp.disabled = true;
+        msg.textContent = `تم استنفاد ${MAX_PIN_TRIES} محاولات. أعد المحاولة بعد ${fmtLeft(pinLockUntil - Date.now())}`;
+      } else if (!chk.checked) {
+        inp.value = '';
+        inp.disabled = true;
+        msg.textContent = 'علّم أولاً على "استلمت المبلغ فعلاً في محفظتي" لفتح خانة الرمز';
+      } else {
+        inp.disabled = false;
+        if (!msg.dataset.err) msg.textContent = '';
+      }
+    };
+    const validSentPins = getPinsFor(user.email).map(p => String(p.code));
+    const r = await ask({
+      title: 'تأكيد الموافقة',
+      ok: 'موافقة وإضافة الرصيد',
+      need: () => {
+        syncPinState();
+        const chk = $('mC'), inp = $('mPin');
+        return !checkPinLock() && Boolean(chk && chk.checked) && Boolean(inp && inp.value.trim().length > 0);
+      },
+      onOk: () => {
+        const chk = $('mC'), inp = $('mPin'), msg = $('mPinMsg');
+        if (checkPinLock()) { syncPinState(); return false; }
+        if (!chk || !chk.checked) {
+          if (msg) { msg.dataset.err = '1'; msg.textContent = 'لازم تعلم على استلام المبلغ أولاً'; }
+          return false;
+        }
+        const val = inp.value.trim();
+        if (val !== APPROVE_PIN && !validSentPins.includes(val)) {
+          pinTries++; inp.value = '';
+          if (pinTries >= MAX_PIN_TRIES) {
+            pinLockUntil = Date.now() + PIN_LOCK_MS; inp.disabled = true;
+            if (msg) { msg.dataset.err = '1'; msg.textContent = `الرمز غلط! تم استنفاد ${MAX_PIN_TRIES} محاولات، أعد المحاولة بعد 3:00`; }
+            toast('الرمز غلط وتم قفل المحاولات لمدة 3 دقائق', 'err');
+          } else {
+            const left = MAX_PIN_TRIES - pinTries;
+            if (msg) { msg.dataset.err = '1'; msg.textContent = `الرمز غلط، أعد المحاولة (متبقي ${left} من ${MAX_PIN_TRIES} محاولات)`; }
+            toast(`الرمز غلط، أعد المحاولة (متبقي ${left})`, 'err');
+            inp.focus();
+          }
+          return false;
+        }
+        pinTries = 0; pinLockUntil = 0;
+        return true;
+      },
+      html: `<div class="amt" style="text-align:center">${fmt(x.payable || x.amount)} جنيه</div>
+      <div class="sub" style="text-align:center">المبلغ اللي لازم يكون وصل محفظتك</div>
+      ${kv([['العميل', x.customer], ['حوّل من', x.senderWallet], ['الطريقة', x.payMethod], ['الرصيد اللي هيتضاف', fmt(x.amount) + ' جنيه']])}
+      <label class="chk"><input type="checkbox" id="mC"> استلمت المبلغ فعلاً في محفظتي</label>
+      <div class="fld" style="margin-top:12px">
+        <label for="mPin">أدخل رمز التحقق للموافقة</label>
+        <input id="mPin" type="password" inputmode="numeric" maxlength="10" placeholder="••••" autocomplete="off" disabled>
+        <div class="pin-msg" id="mPinMsg"></div>
+      </div>`
+    });
+    if (r) act(b, () => api('review_deposit', { depositId: d.id, decision: 'approve' }), 'تمت الموافقة وأُضيف الرصيد');
+  }
+  else if (d.a === 'reject') {
+    const n = await ask({ title: 'رفض الطلب', ok: 'رفض الطلب', cls: 'no', need: () => $('mN').value.trim().length >= 2, get: () => $('mN').value.trim(),
+      html: '<div class="fld"><label for="mN">سبب الرفض (يظهر للعميل)</label><textarea id="mN" maxlength="200"></textarea></div>' });
+    if (n) act(b, () => api('review_deposit', { depositId: d.id, decision: 'reject', note: n }), 'تم الرفض');
+  }
+  else if (d.a === 'gsend') {
+    const email = $('gE').value.trim().toLowerCase(), amount = $('gA').value.trim(), reason = $('gR').value.trim(), own = role === 'owner';
+    if (!/^\S+@\S+\.\S+$/.test(email)) return toast(own ? 'اكتب إيميل المستلم صح' : 'اكتب إيميل العميل صح', 'err');
+    if (!(Number(amount) > 0)) return toast('اكتب مبلغ صحيح', 'err');
+    if (reason.length < 5) return toast('لازم تكتب سبب الهدية (5 حروف على الأقل)', 'err');
+    const key = [email, amount, reason].join('|');
+    if (!S.greq || S.greq.key !== key) S.greq = { key, id: rid() };
+    const rows = [['المستلم', email], ['المبلغ', fmt(amount) + ' جنيه'], ['السبب / الرسالة', reason]];
+    const go = own
+      ? await verifyActionPin('تأكيد إضافة الهدية', 'إضافة الرصيد', rows)
+      : (requiresPin()
+          ? await verifyActionPin('تأكيد إرسال طلب الهدية', 'إرسال الطلب', rows)
+          : await ask({ title: 'إرسال الطلب للمالك', ok: 'إرسال', html: kv(rows) }));
+    if (!go) return;
+    const id = S.greq.id;
+    act(b, async () => {
+      await api(own ? 'add_gift' : 'request_gift', {
+        email, amount, reason, note: reason, allowAgents: own, requestId: id
+      });
+      S.greq = null;
+    }, own ? 'تمت إضافة الهدية وإرسال السبب للمستلم' : 'اتبعت الطلب للمالك');
+  }
+  else if (d.a === 'gok') {
+    const g = S.gft.find(v => v.id === d.id); if (!g) return;
+    const r = await verifyActionPin('الموافقة على الهدية', 'موافقة وإضافة الرصيد', [['المستلم', g.customer], ['المبلغ', fmt(g.amount) + ' جنيه'], ['الوكيل', g.agent], ['السبب / الرسالة', g.reason]]);
+    if (r) act(b, () => api('review_gift', { giftId: d.id, decision: 'approve', note: g.reason }), 'تمت الموافقة وأُضيف الرصيد');
+  }
+  else if (d.a === 'gno') {
+    const n = await ask({ title: 'رفض الهدية', ok: 'رفض', cls: 'no', get: () => $('mN').value.trim(), need: () => $('mN').value.trim().length >= 2,
+      html: '<div class="fld"><label for="mN">سبب الرفض (يظهر للوكيل)</label><textarea id="mN" maxlength="200"></textarea></div>' });
+    if (n) act(b, () => api('review_gift', { giftId: d.id, decision: 'reject', note: n }), 'تم رفض الطلب');
+  }
+  /* الخصم المباشر */
+  else if (d.a === 'deduct_now') {
+    const email = $('dEmail').value.trim().toLowerCase();
+    const amount = Number($('dAmt').value.trim());
+    const reason = $('dReason').value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(email)) return toast('اكتب إيميل صحيح', 'err');
+    if (!(amount > 0)) return toast('اكتب مبلغ صحيح أكبر من صفر', 'err');
+    if (reason.length < 3) return toast('اكتب سبب الخصم (3 حروف على الأقل)', 'err');
+    const rows = [['الحساب', email], ['المبلغ المخصوم', fmt(amount) + ' جنيه'], ['السبب', reason]];
+    const okGo = await verifyActionPin('تأكيد الخصم المباشر', 'تأكيد الخصم', rows, 'no');
+    if (!okGo) return;
+    act(b, async () => {
+           const target = await resolveUserByEmail(email);
+      await api('direct_deduct', { uid: target.uid || '', email, amount, reason, requestId: rid() });
+    }, 'تم تنفيذ الخصم المباشر بنجاح');
+  }
+  /* الاسترجاع */
+  else if (d.a === 'refund_now') {
+    const email = $('rEmail').value.trim().toLowerCase();
+    const amount = Number($('rAmt').value.trim());
+    const reason = $('rReason').value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(email)) return toast('اكتب إيميل صحيح', 'err');
+    if (!(amount > 0)) return toast('اكتب مبلغ صحيح أكبر من صفر', 'err');
+    if (reason.length < 3) return toast('اكتب سبب الاسترجاع', 'err');
+    const rows = [['الحساب', email], ['مبلغ الاسترجاع', fmt(amount) + ' جنيه'], ['السبب', reason]];
+    const okGo = await verifyActionPin('تأكيد الاسترجاع', 'تأكيد الاسترجاع', rows, 'ok');
+    if (!okGo) return;
+    act(b, async () => {
+           const target = await resolveUserByEmail(email);
+      await api('refund_balance', { uid: target.uid || '', email, amount, reason, requestId: rid() });
+    }, 'تم تنفيذ الاسترجاع بنجاح');
+  }
+  /* تعديل المستخدم أو الترقية لوكيل */
+  else if (d.a === 'user') {
+    const block = d.st === 'blocked';
+    if (block && !await ask({ title: 'إيقاف الحساب', ok: 'إيقاف', cls: 'no', html: '<p class="sub">المستخدم مش هيقدر يستخدم المحفظة لحد ما تفعّله تاني.</p>' })) return;
+    if (d.role === 'agent' && role !== 'owner' && !myPerms.canPromote) {
+      return toast('لا تملك صلاحية ترقية المستخدمين إلى وكلاء', 'err');
+    }
+    act(b, () => api('set_user', { uid: d.uid, ...(d.st ? { status: d.st } : { role: d.role }) }), 'تم التحديث');
+  }
+  /* إضافة صلاحيات للوكيل (بدون رمز تحقق + صلاحية ترقية وكيل) */
+  else if (d.a === 'perms') {
+    const cur = getPermsFor(d.email);
+    const res = await ask({
+      title: 'إضافة صلاحيات للوكيل',
+      ok: 'حفظ الصلاحيات',
+      html: `<div class="sub" style="margin-bottom:8px">الحساب: <b dir="ltr">${esc(d.email)}</b></div>
+        <label class="chk"><input type="checkbox" id="pNoPin" ${cur.noPin ? 'checked' : ''}> السماح بإرسال الطلبات والهدايا بدون رمز تحقق</label>
+        <label class="chk"><input type="checkbox" id="pPromote" ${cur.canPromote ? 'checked' : ''}> إضافة ميزة ترقية مستخدم إلى وكيل</label>`,
+      get: () => ({ noPin: Boolean($('pNoPin').checked), canPromote: Boolean($('pPromote').checked) })
+    });
+    if (res) {
+      setPermsFor(d.email, res);
+      toast('تم حفظ صلاحيات الوكيل');
+      show();
+    }
+  }
+  /* إرسال رمز تحقق للوكيل ليظهر له في زر رموز التحقق مع تنبيه */
+  else if (d.a === 'send_pin') {
+    const defaultCode = String(Math.floor(1000 + Math.random() * 9000));
+    const res = await ask({
+      title: 'إرسال رمز تحقق للوكيل',
+      ok: 'إرسال الرمز',
+      need: () => $('sPinVal') && $('sPinVal').value.trim().length >= 4,
+      get: () => ({ code: $('sPinVal').value.trim(), note: $('sPinNote').value.trim() }),
+      html: `<div class="sub" style="margin-bottom:8px">إرسال إلى: <b dir="ltr">${esc(d.email)}</b></div>
+        <div class="fld"><label for="sPinVal">رمز التحقق</label><input id="sPinVal" type="text" value="${esc(defaultCode)}" maxlength="10"></div>
+        <div class="fld"><label for="sPinNote">ملاحظة (اختياري)</label><input id="sPinNote" type="text" placeholder="مثال: رمز لتأكيد طلب اليوم"></div>`
+    });
+    if (res) {
+      addPinFor(d.email, res.code, res.note);
+      toast('تم إرسال رمز التحقق للوكيل وسيظهر له كتنبيه');
+    }
+  }
+  else if (d.a === 'open_pins') {
+    openPinsModal();
+  }
+  else if (d.a === 'open_talk_owner') {
+    openTalkOwnerModal();
+  }
+  else if (d.a === 'open_talk_agents') {
+    openOwnerMessagesModal();
+  }
+  else if (d.a === 'set') {
+    const v = $(d.i).value.trim();
+    if (d.k === 'PayNumber' && !/^01[0125]\d{8}$/.test(v)) return toast('اكتب رقم موبايل مصري صحيح من 11 رقم', 'err');
+    if (d.k === 'MinDeposit' && !(Number(v) > 0)) return toast('اكتب حد أدنى صحيح أكبر من صفر', 'err');
+    if (d.k === 'MaxDeposit' && v !== '' && !(Number(v) > 0)) return toast('اكتب حد أقصى صحيح أو سيبه فاضي', 'err');
+    if (d.k === 'MaxDeposit' && v !== '' && Number($('sMin').value) > Number(v)) return toast('الحد الأقصى لازم يكون أكبر من الأدنى', 'err');
+    act(b, () => api('update_setting', { key: d.k, value: v }), 'تم الحفظ');
+  }
+  else if (d.a === 'toggle') {
+    if (d.v === 'false' && !await ask({ title: 'إيقاف الإيداع', ok: 'إيقاف', cls: 'no', html: '<p class="sub">العملاء مش هيقدروا يبعتوا طلبات جديدة.</p>' })) return;
+    act(b, () => api('update_setting', { key: 'DepositsEnabled', value: d.v }), 'تم التحديث');
+  }
+  else if (d.a === 'rev') {
+    const r = await ask({ title: 'عكس / استرجاع العملية', ok: 'تأكيد', cls: 'no', need: () => $('mR').value.trim().length >= 2, get: () => $('mR').value.trim(),
+      html: '<div class="fld"><label for="mR">سبب الاسترجاع / العكس</label><textarea id="mR" maxlength="200"></textarea></div>' });
+    if (!r) return;
+    act(b, async () => {
+      try { await api('reverse_entry', { entryId: d.id, reason: r }); }
+      catch (x) {
+        if (x.error === 'WOULD_GO_NEGATIVE' && await ask({ title: 'الرصيد هيبقى بالسالب', ok: 'كمّل برضه', cls: 'no', html: '<p class="sub">العكس هيخلي رصيد العميل أقل من صفر. تكمل؟</p>' })) await api('reverse_entry', { entryId: d.id, reason: r, force: true });
+        else throw x;
+      }
+    }, 'تم عكس / استرجاع العملية');
+  }
+};
+
+/* ---------- خروج + أمان الجلسة ---------- */
+async function logout(){ try { await signOut(auth); } catch (_) {} document.body.innerHTML = ''; location.href = LOGIN; }
+$('out').onclick = logout;
+let last = Date.now();
+['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(ev =>
+  addEventListener(ev, () => last = Date.now(), { passive: true }));
+setInterval(() => { if (user && Date.now() - last > IDLE_MS) logout(); }, 30000);
+
+onAuthStateChanged(auth, async u => {
+  if (!u) return location.href = LOGIN;
+  user = u;
+  try {
+    const me = await api('me');
+    if (me.status !== 'approved' || !['owner', 'agent'].includes(me.role)) { $('body').innerHTML = empty('🔒', 'هذه الصفحة للوكلاء فقط'); return; }
+    role = me.role;
+    myPerms = role === 'owner' ? { noPin: true, canPromote: true } : getPermsFor(user.email);
+    const isOwner = role === 'owner';
+    const panelName = isOwner ? 'لوحة المالك' : 'لوحة الوكلاء';
+    $('panelSub').textContent = panelName;
+    $('pageTitle').textContent = `${panelName} | HYPER TOPUP`;
+    const r = $('roleTag'); r.hidden = false; r.textContent = isOwner ? 'مالك' : 'وكيل';
+    show();
+  } catch (e) { $('body').innerHTML = empty('⚠️', esc(e.message || 'حدث خطأ')); }
+});
+</script>
+</body>
+</html>

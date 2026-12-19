@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080c18">
+<meta name="theme-color" content="#050505">
   <script
   src="/loader.js"
   data-accent="#D6AD55"
@@ -16,213 +16,490 @@
   data-max="10000"
 ></script>
 <title>HYPER TOPUP - شحن التطبيقات والكوينز</title>
+<meta name="description" content="شحن كوينز وعملات التطبيقات أونلاين: عملات تيك توك، جواهر Bigo Live، كوينز YOHO وSUGO. اختار تطبيقك واشحن في ثواني من HYPER TOPUP.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://hypertopup.online/apps.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="HYPER TOPUP">
+<meta property="og:title" content="HYPER TOPUP | شحن التطبيقات والكوينز">
+<meta property="og:description" content="عملات تيك توك، جواهر Bigo Live، كوينز YOHO وSUGO. اختار تطبيقك واشحن في ثواني.">
+<meta property="og:url" content="https://hypertopup.online/apps.html">
+<meta property="og:image" content="https://hypertopup.online/icon-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "شحن التطبيقات والكوينز - HYPER TOPUP",
+  "url": "https://hypertopup.online/apps.html",
+  "inLanguage": "ar",
+  "isPartOf": { "@type": "WebSite", "name": "HYPER TOPUP", "url": "https://hypertopup.online/" },
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "شحن عملات تيك توك", "url": "https://hypertopup.online/tiktok.html" },
+      { "@type": "ListItem", "position": 2, "name": "شحن جواهر Bigo Live", "url": "https://hypertopup.online/bigo.html" },
+      { "@type": "ListItem", "position": 3, "name": "شحن كوينز YOHO", "url": "https://hypertopup.online/yoho.html" },
+      { "@type": "ListItem", "position": 4, "name": "شحن كوينز SUGO", "url": "https://hypertopup.online/sugo.html" }
+    ]
+  }
+}
+</script>
 
 <style>
-/* ================= HYPER TOPUP — APPS PAGE ================= */
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Orbitron:wght@600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Orbitron:wght@600;700&display=swap');
 
 :root{
-  --bg:#080c18;--bg2:#10172a;--gold:#f4c95d;--gold2:#ffe8a0;
-  --gold3:#9c691c;--green:#10b981;--white:#fff8e6;--muted:#aeb7c8;
+  --bg:#050505; --card:#10172a;
+  --gold:#D6AD55; --gold-light:#FFE7A3; --gold-deep:#a97b22;
+  --white:#fff; --muted:#aeb7c8;
+  --ease:cubic-bezier(.22,1,.36,1);
 }
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
+a,button,.app-card{touch-action:manipulation}
+
 body{
-  margin:0;min-height:100vh;overflow-x:hidden;color:var(--white);
-  font-family:Cairo,system-ui,sans-serif;
+  min-height:100vh; overflow-x:hidden; color:var(--white);
+  padding:0 15px calc(105px + env(safe-area-inset-bottom));
   background:
-    radial-gradient(ellipse 70% 30% at 50% 8%,rgba(244,201,93,.20),transparent 72%),
-    radial-gradient(ellipse 65% 35% at 88% 76%,rgba(183,125,31,.13),transparent 70%),
-    radial-gradient(ellipse 65% 32% at 8% 83%,rgba(43,75,133,.18),transparent 72%),
-    linear-gradient(150deg,#050811,#0c1221 44%,#080d1a 72%,#10172a);
+    radial-gradient(ellipse 80% 40% at 50% -5%,rgba(214,173,85,.16),transparent 70%),
+    radial-gradient(ellipse 60% 35% at 0% 70%,rgba(0,242,254,.06),transparent 70%),
+    var(--bg);
+  background-attachment:fixed;
+  transition:opacity .25s ease,transform .25s ease;
 }
+body.leaving{opacity:0;transform:scale(.98)}
 
-.gold-mesh{
-  position:fixed;inset:0;width:100%;height:100%;z-index:-1;
-  pointer-events:none;overflow:hidden;
-}
-.gold-mesh svg{width:100%;height:100%;display:block}
-.gold-mesh .aura{fill:url(#aura);opacity:.75}
+#sparks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:520px;margin:0 auto}
 
-.page{width:min(100%,520px);margin:auto;padding:15px 16px 105px}
-
-/* Header & Nav Top */
-.top-bar{
+/* الهيدر */
+header{
+  position:sticky;top:0;z-index:20;
   display:flex;align-items:center;justify-content:space-between;
-  margin-bottom:15px;padding-bottom:10px;
-  border-bottom:1px solid rgba(244,201,93,.15);
-}
-.back-btn{
-  display:inline-flex;align-items:center;gap:6px;
-  color:#ffe49a;text-decoration:none;font-size:12px;font-weight:800;
-  padding:6px 12px;border-radius:999px;
-  background:rgba(244,201,93,.08);border:1px solid rgba(244,201,93,.25);
-}
-.page-title{font-size:18px;font-weight:800;color:#ffe8a0;margin:0}
-
-/* Search Bar */
-.search{
-  width:100%;height:44px;margin:0 auto 20px;
-  display:flex;align-items:center;gap:9px;padding:0 13px;
-  border:1px solid rgba(244,201,93,.42);border-radius:14px;
-  background:rgba(4,8,18,.17);
-  box-shadow:0 0 0 1px rgba(255,255,255,.02),0 7px 22px rgba(0,0,0,.12);
-}
-.search svg{width:17px;height:17px;flex:0 0 17px;stroke:#f2ca67}
-.search input{
-  width:100%;border:0;outline:0;background:transparent;color:#fff;
-  font:600 12px Cairo,sans-serif;
-}
-.search input::placeholder{color:#8993a8}
-
-/* Apps Grid */
-.apps-grid{
-  display:grid;grid-template-columns:repeat(2,1fr);gap:12px;direction:rtl;
-}
-.app-card{
-  padding:12px;border-radius:18px;
-  display:flex;flex-direction:column;align-items:center;text-align:center;
-  text-decoration:none;color:#fff;
-  background:linear-gradient(145deg,rgba(25,35,61,.48),rgba(7,12,25,.26));
-  border:1px solid rgba(255,224,145,.14);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  box-shadow:0 8px 20px rgba(0,0,0,.15);
-  transition:transform 0.15s ease, border-color 0.15s ease;
-}
-.app-card:active{transform:scale(.98)}
-.app-icon{
-  width:72px;height:72px;border-radius:16px;object-fit:cover;
-  margin-bottom:8px;box-shadow:0 4px 12px rgba(0,0,0,.3);
-  border:1px solid rgba(255,255,255,.1);
-}
-.app-name{font-size:13px;font-weight:800;color:#fff7e0;margin-bottom:2px}
-.app-desc{font-size:10px;color:#aeb7c8;line-height:1.4}
-.app-tag{
-  margin-top:8px;padding:2px 8px;border-radius:999px;
-  font-size:9px;font-weight:700;color:#72e6a6;
-  background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);
-}
-
-/* Bottom Nav */
-.bottom-nav{
-  position:fixed;z-index:50;left:0;right:0;bottom:0;height:73px;
-  padding:5px 8px calc(5px + env(safe-area-inset-bottom));
-  display:grid;grid-template-columns:repeat(4,1fr);direction:rtl;
-  background:rgba(2,4,9,.94);border-top:1px solid rgba(244,201,93,.13);
+  margin:0 -15px 16px;padding:calc(12px + env(safe-area-inset-top)) 15px 12px;
+  background:linear-gradient(to bottom,rgba(5,5,5,.92),rgba(5,5,5,.55));
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;transition:border-color .3s ease;
 }
-.nav-item{
-  text-decoration:none;color:#70798b;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:2px;font-size:9px;font-weight:700;
+header.stuck{border-bottom-color:rgba(214,173,85,.22)}
+.back-btn{
+  width:38px;height:38px;display:grid;place-items:center;border-radius:12px;
+  color:var(--gold);text-decoration:none;font-size:18px;
+  background:rgba(214,173,85,.08);border:1px solid rgba(214,173,85,.25);
+  transition:transform .3s var(--ease),background .3s ease;
 }
-.nav-icon-svg{
-  width:21px;height:21px;display:block;fill:none;stroke:currentColor;
-  stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.72;
+.back-btn:active{transform:scale(.88);background:rgba(214,173,85,.2)}
+h1.page-title{
+  flex-grow:1;text-align:center;font-size:17px;font-weight:800;
+  background:linear-gradient(100deg,#fff 20%,var(--gold-light) 45%,var(--gold) 55%,#fff 80%);
+  background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:titleShine 5s linear infinite;
 }
-.nav-item.active{color:#f5c85b;text-shadow:0 0 10px rgba(244,201,93,.45)}
-.nav-item.active .nav-icon-svg{opacity:1}
-@media(min-width:600px){
-  .bottom-nav{left:50%;right:auto;width:min(100%,520px);transform:translateX(-50%);border-radius:20px 20px 0 0}
+@keyframes titleShine{from{background-position:250% 0}to{background-position:-150% 0}}
+.count-pill{
+  min-width:38px;height:38px;padding:0 10px;display:grid;place-items:center;border-radius:12px;
+  font-size:14px;font-weight:800;color:#141005;
+  background:linear-gradient(135deg,var(--gold-light),var(--gold));
+  box-shadow:0 4px 14px rgba(214,173,85,.3);
 }
-/* إلغاء تأخير الضغط وتفعيل الضغطة المباشرة الواحدة على الموبايل */
-a, button, .card, .game-card, .nav-item {
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
+
+/* لافتة الترحيب */
+.hero{
+  position:relative;overflow:hidden;border-radius:20px;padding:20px 18px;margin-bottom:18px;
+  background:linear-gradient(135deg,rgba(214,173,85,.18),rgba(16,23,42,.9) 60%),var(--card);
+  border:1px solid rgba(214,173,85,.3);
+  opacity:0;transform:translateY(18px);animation:rise .8s var(--ease) .1s forwards;
+}
+.hero::after{
+  content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;
+  background:linear-gradient(100deg,transparent,rgba(255,231,163,.28),transparent);
+  transform:skewX(-20deg);animation:sweep 4.5s ease-in-out 1.2s infinite;
+}
+@keyframes sweep{0%{left:-80px}45%,100%{left:120%}}
+.hero h2{font-size:17px;font-weight:800;margin-bottom:4px}
+.hero p{font-size:12.5px;color:var(--muted);line-height:1.8}
+.hero-tags{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.hero-tags span{
+  font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;
+  color:var(--gold-light);background:rgba(214,173,85,.1);border:1px solid rgba(214,173,85,.25);
+}
+.hero-tags .dot{display:inline-block;width:6px;height:6px;margin-inline-end:6px;border-radius:50%;background:#3ddc84;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(61,220,132,.6)}50%{box-shadow:0 0 0 6px rgba(61,220,132,0)}}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* البحث */
+.search{position:relative;margin-bottom:14px;opacity:0;transform:translateY(14px);animation:rise .7s var(--ease) .22s forwards}
+.search input{
+  width:100%;height:46px;padding:0 44px 0 40px;border-radius:14px;
+  border:1px solid rgba(214,173,85,.2);background:rgba(16,23,42,.8);
+  color:#fff;font-size:14px;outline:none;transition:border-color .3s ease,box-shadow .3s ease;
+}
+.search input::placeholder{color:#6f7a90}
+.search input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(214,173,85,.12)}
+.search .ico{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--gold);pointer-events:none}
+.search .clear{
+  position:absolute;left:10px;top:50%;width:26px;height:26px;border:0;border-radius:50%;
+  background:rgba(255,255,255,.1);color:#fff;font-size:13px;cursor:pointer;
+  transform:translateY(-50%) scale(0);opacity:0;transition:transform .3s var(--ease),opacity .2s ease;
+}
+.search.has-text .clear{transform:translateY(-50%) scale(1);opacity:1}
+
+/* التبويبات */
+.filter-tabs{
+  display:flex;gap:8px;margin-bottom:18px;overflow-x:auto;scrollbar-width:none;padding:2px 1px 6px;
+  opacity:0;transform:translateY(14px);animation:rise .7s var(--ease) .3s forwards;
+}
+.filter-tabs::-webkit-scrollbar{display:none}
+.tab-btn{
+  flex:0 0 auto;background:rgba(16,23,42,.8);border:1px solid rgba(214,173,85,.2);color:var(--muted);
+  padding:8px 18px;border-radius:25px;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;
+  transition:transform .3s var(--ease),background .35s ease,color .35s ease,box-shadow .35s ease,border-color .35s ease;
+}
+.tab-btn:active{transform:scale(.93)}
+.tab-btn.active{
+  color:#141005;font-weight:800;background:linear-gradient(135deg,var(--gold-light),var(--gold));
+  border-color:transparent;box-shadow:0 6px 18px rgba(214,173,85,.35);
+}
+
+/* شبكة التطبيقات */
+.apps-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;perspective:900px}
+.app-card{
+  --ac:#D6AD55; --rx:0deg; --ry:0deg; --mx:50%; --my:50%;
+  position:relative;display:flex;flex-direction:column;text-decoration:none;color:#fff;overflow:hidden;
+  background:var(--card);border-radius:16px;border:1px solid rgba(214,173,85,.2);
+  opacity:0;transform:translateY(28px) scale(.96);
+  transition:transform .45s var(--ease),box-shadow .45s ease,border-color .45s ease;will-change:transform;
+}
+.app-card.cyan{--ac:#00f2fe}
+.app-card.in{animation:cardIn .7s var(--ease) both;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes cardIn{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:none}}
+.app-card.shown{opacity:1;transform:perspective(700px) rotateX(var(--rx)) rotateY(var(--ry))}
+.app-card.hide{display:none}
+.app-card:hover{border-color:var(--ac);box-shadow:0 14px 32px rgba(0,0,0,.5),0 0 24px color-mix(in srgb,var(--ac) 18%,transparent)}
+.app-card:active{transform:scale(.96);transition-duration:.15s}
+.app-card::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(180px circle at var(--mx) var(--my),rgba(255,231,163,.2),transparent 60%);
+  opacity:0;transition:opacity .3s ease;
+}
+.app-card:hover::after,.app-card.touching::after{opacity:1}
+
+.thumb{position:relative;width:100%;height:120px;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease)}
+.app-card:hover .thumb img{transform:scale(1.12)}
+.thumb::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(to top,rgba(16,23,42,.95),transparent);pointer-events:none}
+.verified{
+  position:absolute;top:8px;right:8px;z-index:2;
+  font-size:10px;font-weight:800;padding:2px 8px;border-radius:6px;
+  color:var(--ac);background:rgba(5,5,5,.65);border:1px solid var(--ac);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+.app-info{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 10px 11px}
+.app-text{min-width:0}
+.app-name{font-family:'Orbitron','Cairo',sans-serif;font-weight:700;font-size:12px;color:#fff;text-align:right;letter-spacing:.3px}
+.app-sub{font-size:10.5px;color:#8e8ea0;margin-top:3px;text-align:right}
+.go{
+  flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:11px;
+  color:var(--ac);background:rgba(214,173,85,.08);border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);
+  transition:transform .4s var(--ease),background .3s ease,color .3s ease;
+}
+.app-card:hover .go{transform:translateX(-4px);background:var(--ac);color:#141005}
+
+.empty{display:none;text-align:center;padding:50px 20px;color:var(--muted);font-size:14px;line-height:2}
+.empty.show{display:block;animation:rise .5s var(--ease) both}
+.empty b{display:block;color:var(--gold-light);font-size:16px}
+.empty .big{font-size:38px;margin-bottom:6px}
+
+/* نص تعريفي (مقفول وبيتفتح بالضغطة) */
+.seo{margin-top:22px}
+.seo summary{
+  list-style:none;cursor:pointer;width:max-content;margin:0 auto;display:flex;align-items:center;gap:8px;
+  padding:8px 18px;border-radius:25px;font-size:12.5px;font-weight:700;color:var(--gold-light);
+  background:rgba(214,173,85,.08);border:1px solid rgba(214,173,85,.25);
+  transition:background .3s ease,transform .3s var(--ease);
+}
+.seo summary::-webkit-details-marker{display:none}
+.seo summary:active{transform:scale(.94)}
+.seo summary::after{content:"\25BE";transition:transform .35s var(--ease)}
+.seo[open] summary::after{transform:rotate(180deg)}
+.seo .seo-body{margin-top:12px;padding:16px;border-radius:16px;background:rgba(16,23,42,.6);border:1px solid rgba(214,173,85,.15);animation:rise .45s var(--ease) both}
+.seo h2{font-size:14px;font-weight:800;color:var(--gold-light);margin-bottom:8px}
+.seo p{font-size:12px;color:var(--muted);line-height:2}
+.seo ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.seo a{display:inline-block;font-size:11.5px;font-weight:700;color:var(--gold);text-decoration:none;padding:4px 10px;border-radius:20px;border:1px solid rgba(214,173,85,.25)}
+
+.foot{margin-top:28px;text-align:center;font-size:12px;color:#6f7a90;line-height:2}
+.foot strong{
+  display:block;font-size:13px;letter-spacing:1.5px;
+  background:linear-gradient(90deg,var(--gold-deep),var(--gold-light),var(--gold-deep));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .hero,.search,.filter-tabs,.app-card{opacity:1;transform:none}
+  #sparks{display:none}
 }
 </style>
 </head>
 
 <body>
+<canvas id="sparks" aria-hidden="true"></canvas>
 
-<div class="gold-mesh" aria-hidden="true">
-<svg viewBox="0 0 1000 1800" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-<defs>
- <radialGradient id="aura"><stop stop-color="#ffe59a" stop-opacity=".28"/><stop offset="1" stop-color="#d18c22" stop-opacity="0"/></radialGradient>
-</defs>
-<ellipse class="aura" cx="500" cy="185" rx="400" ry="270"/>
-</svg>
-</div>
+<div class="wrap">
 
-<div class="page">
-
-  <!-- Top Navigation Bar -->
-  <div class="top-bar">
-    <a href="index.html" class="back-btn">➔ العودة للرئيسية</a>
+  <header id="hdr">
+    <a href="index.html" class="back-btn" aria-label="رجوع">&#10095;</a>
     <h1 class="page-title">شحن الكوينز والتطبيقات</h1>
-  </div>
+    <div class="count-pill" id="count" aria-live="polite">0</div>
+  </header>
 
-  <!-- Applications Grid (EMPTY) -->
-  <section class="apps-grid" id="appsList">  
-<!-- كارت شحن عملات تيك توك -->
-<a href="tiktok.html" class="category-card digital" data-search="tiktok coins tik tok t تيك توك عملات شحن كوينز" style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; max-width: 160px; background: rgba(18, 18, 26, 0.75); border: 1px solid rgba(255, 215, 0, 0.3); border-radius: 14px; padding: 10px; margin: 8px auto; text-decoration: none; box-sizing: border-box; text-align: center;">
- <span class="badge" style="background: rgba(255, 215, 0, 0.15); color: #ffd700; border: 1px solid #ffd700; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 5px; margin-bottom: 6px;">موثق</span>
- <div style="width: 100%; height: 90px; overflow: hidden; border-radius: 10px;">
-     <img class="card-cover card-currency" src="images/IMG_20261031_140442.jpg" alt="TikTok Coins" loading="eager" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
- </div>
- <div class="card-copy" style="margin-top: 8px;">
-   <div class="card-title" style="color: #ffffff; font-weight: 800; font-size: 12px; font-family: 'Orbitron', sans-serif;">TikTok Coins</div>
-   <div class="card-sub" style="color: #8e8ea0; font-size: 10px; margin-top: 2px;">شحن مباشر وسريع</div>
- </div>
-</a>
-<!-- كارت شحن بيجو لايف -->
-<a href="./bigo.html" class="category-card digital" data-search="bigo live b بيجو لايف جواهر شحن كوينز b diamonds" style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; max-width: 160px; background: rgba(18, 18, 26, 0.75); border: 1px solid rgba(0, 242, 254, 0.3); border-radius: 14px; padding: 10px; margin: 8px auto; text-decoration: none; box-sizing: border-box; text-align: center;">
- <span class="badge" style="background: rgba(0, 242, 254, 0.15); color: #00f2fe; border: 1px solid #00f2fe; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 5px; margin-bottom: 6px;">موثق</span>
- <div style="width: 100%; height: 90px; overflow: hidden; border-radius: 10px;">
-     <img class="card-cover card-currency" src="https://i.ibb.co/RTMQ9ds6/IMG-20260911-223321.jpg" alt="Bigo Live Diamonds" loading="eager" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
- </div>
- <div class="card-copy" style="margin-top: 8px;">
-   <div class="card-title" style="color: #ffffff; font-weight: 800; font-size: 12px; font-family: 'Orbitron', sans-serif;">Bigo Live</div>
-   <div class="card-sub" style="color: #8e8ea0; font-size: 10px; margin-top: 2px;">شحن مباشر وسريع</div>
- </div>
-</a>
-<!-- كارت شحن يوهو (YOHO) -->
-<a href="yoho.html" class="category-card digital" data-search="yoho group voice chat يوهو كوينز عملات شحن voice chat" style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; max-width: 160px; background: rgba(18, 18, 26, 0.75); border: 1px solid rgba(0, 242, 254, 0.3); border-radius: 14px; padding: 10px; margin: 8px auto; text-decoration: none; box-sizing: border-box; text-align: center;">
- <span class="badge" style="background: rgba(0, 242, 254, 0.15); color: #00f2fe; border: 1px solid #00f2fe; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 5px; margin-bottom: 6px;">موثق</span>
- <div style="width: 100%; height: 90px; overflow: hidden; border-radius: 10px;">
-     <img class="card-cover card-currency" src="https://i.ibb.co/b5GCN8WD/Screenshot-2026-09-12-10-19-36-45-680d03679600f7af0b4c700c6b270fe7.jpg" alt="YOHO Coins" loading="eager" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
- </div>
- <div class="card-copy" style="margin-top: 8px;">
-   <div class="card-title" style="color: #ffffff; font-weight: 800; font-size: 11px; font-family: 'Orbitron', sans-serif;">YOHO VOICE</div>
-   <div class="card-sub" style="color: #8e8ea0; font-size: 10px; margin-top: 2px;">شحن كوينز مباشر</div>
- </div>
-</a>
-<!-- كارت شحن سوجو (Sugo) -->
-<a href="sugo.html" class="category-card digital" data-search="sugo voice chat سوجو كوينز عملات شحن voice chat بث مباشر" style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; max-width: 160px; background: rgba(18, 18, 26, 0.75); border: 1px solid rgba(0, 242, 254, 0.3); border-radius: 14px; padding: 10px; margin: 8px auto; text-decoration: none; box-sizing: border-box; text-align: center;">
- <span class="badge" style="background: rgba(0, 242, 254, 0.15); color: #00f2fe; border: 1px solid #00f2fe; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 5px; margin-bottom: 6px;">موثق</span>
- <div style="width: 100%; height: 90px; overflow: hidden; border-radius: 10px;">
-     <img class="card-cover card-currency" src="images/image_bf0395c1.jpg" alt="Sugo Coins" loading="eager" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
- </div>
- <div class="card-copy" style="margin-top: 8px;">
-   <div class="card-title" style="color: #ffffff; font-weight: 800; font-size: 11px; font-family: 'Orbitron', sans-serif;">SUGO CHAT</div>
-   <div class="card-sub" style="color: #8e8ea0; font-size: 10px; margin-top: 2px;">شحن كوينز مباشر</div>
- </div>
-</a>
+  <section class="hero">
+    <h2>اشحن كوينز تطبيقك في ثواني</h2>
+    <p>تيك توك وبيجو ويوهو وسوجو في مكان واحد، بأسعار واضحة وخطوات سهلة.</p>
+    <div class="hero-tags">
+      </div>
   </section>
 
+  <div class="search" id="search">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="دوّر على تطبيقك..." autocomplete="off" enterkeyhint="search">
+    <button class="clear" id="clear" type="button" aria-label="مسح">&#10005;</button>
+  </div>
+
+  <div class="filter-tabs" id="tabs">
+    <button class="tab-btn active" data-f="all">جميع التطبيقات</button>
+    <button class="tab-btn" data-f="live">بث مباشر</button>
+    <button class="tab-btn" data-f="voice">شات صوتي</button>
+  </div>
+
+  <section class="apps-grid" id="appsList">
+
+    <!-- TikTok -->
+    <a href="tiktok.html" class="app-card" data-tags="all live" data-name="tiktok coins tik tok تيك توك عملات شحن كوينز">
+      <div class="thumb">
+        <img src="images/IMG_20261031_140442.jpg" alt="شحن عملات تيك توك TikTok Coins" loading="eager">
+        <span class="verified">موثق</span>
+      </div>
+      <div class="app-info">
+        <div class="app-text">
+          <div class="app-name">TikTok Coins</div>
+          <div class="app-sub">شحن مباشر وسريع</div>
+        </div>
+        <span class="go">&#10094;</span>
+      </div>
+    </a>
+
+    <!-- Bigo Live -->
+    <a href="bigo.html" class="app-card cyan" data-tags="all live" data-name="bigo live بيجو لايف جواهر شحن كوينز diamonds">
+      <div class="thumb">
+        <img src="images/IMG-20260911-223321 (1).jpg" alt="شحن جواهر بيجو لايف Bigo Live Diamonds" loading="eager">
+        <span class="verified">موثق</span>
+      </div>
+      <div class="app-info">
+        <div class="app-text">
+          <div class="app-name">Bigo Live</div>
+          <div class="app-sub">شحن مباشر وسريع</div>
+        </div>
+        <span class="go">&#10094;</span>
+      </div>
+    </a>
+
+    <!-- YOHO -->
+    <a href="yoho.html" class="app-card cyan" data-tags="all voice" data-name="yoho group voice chat يوهو كوينز عملات شحن">
+      <div class="thumb">
+        <img src="images/Screenshot-2026-09-12-10-19-36-45-680d03679600f7af0b4c700c6b270fe7 (1) (1).jpg" alt="شحن كوينز يوهو YOHO" loading="lazy" decoding="async">
+        <span class="verified">موثق</span>
+      </div>
+      <div class="app-info">
+        <div class="app-text">
+          <div class="app-name">YOHO VOICE</div>
+          <div class="app-sub">شحن كوينز مباشر</div>
+        </div>
+        <span class="go">&#10094;</span>
+      </div>
+    </a>
+
+    <!-- SUGO -->
+    <a href="sugo.html" class="app-card cyan" data-tags="all voice" data-name="sugo voice chat سوجو كوينز عملات شحن بث مباشر">
+      <div class="thumb">
+        <img src="images/image_bf0395c1.jpg" alt="شحن كوينز سوجو SUGO" loading="lazy" decoding="async">
+        <span class="verified">موثق</span>
+      </div>
+      <div class="app-info">
+        <div class="app-text">
+          <div class="app-name">SUGO CHAT</div>
+          <div class="app-sub">شحن كوينز مباشر</div>
+        </div>
+        <span class="go">&#10094;</span>
+      </div>
+    </a>
+  </section>
+
+  <div class="empty" id="empty">
+    <div class="big">&#128269;</div>
+    <b>مفيش تطبيق بالاسم ده</b>
+    جرّب تكتب الاسم بشكل تاني أو اختار "جميع التطبيقات".
+  </div>
+
+  <details class="seo">
+    <summary>عن شحن التطبيقات</summary>
+    <div class="seo-body">
+      <h2>شحن الكوينز والتطبيقات من HYPER TOPUP</h2>
+      <p>في HYPER TOPUP تقدر تشحن كوينز وعملات تطبيقاتك المفضلة بأسعار واضحة وخطوات سهلة: اختار التطبيق، اكتب الـ ID بتاعك، اختار الباقة وادفع بالطريقة اللي تناسبك. تقدر تشحن عملات تيك توك، وجواهر بيجو لايف، وكوينز يوهو وسوجو.</p>
+      <ul>
+        <li><a href="tiktok.html">شحن عملات تيك توك</a></li>
+        <li><a href="bigo.html">شحن جواهر بيجو لايف</a></li>
+        <li><a href="yoho.html">شحن كوينز يوهو</a></li>
+        <li><a href="sugo.html">شحن كوينز سوجو</a></li>
+      </ul>
+    </div>
+  </details>
+
+  <div class="foot">
+    <strong>HYPER TOPUP</strong>
+    شحن كوينز وعملات التطبيقات
+  </div>
 </div>
+
 <script>
-// Search System
-const appSearch = document.getElementById("appSearch");
+(function () {
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.app-card'));
+  var countEl = document.getElementById('count');
+  var emptyEl = document.getElementById('empty');
+  var qEl = document.getElementById('q');
+  var searchBox = document.getElementById('search');
+  var clearBtn = document.getElementById('clear');
+  var tabs = document.querySelectorAll('.tab-btn');
+  var hdr = document.getElementById('hdr');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var filter = 'all', shownCount = 0;
 
-appSearch.addEventListener("input", () => {
-  const query = appSearch.value.trim().toLowerCase();
-  const appCards = document.querySelectorAll(".app-card");
-  appCards.forEach(card => {
-    const text = (card.dataset.search + " " + card.innerText).toLowerCase();
-    card.style.display = (!query || text.includes(query)) ? "flex" : "none";
+  function animateCount(to) {
+    var from = shownCount; shownCount = to;
+    if (reduce || from === to) { countEl.textContent = to; return; }
+    var start = performance.now(), dur = 450;
+    (function step(t) {
+      var p = Math.min((t - start) / dur, 1);
+      countEl.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    })(start);
+  }
+
+  function reveal(list) {
+    list.forEach(function (c, i) {
+      c.classList.remove('in', 'shown');
+      void c.offsetWidth;
+      c.style.setProperty('--i', i);
+      c.classList.add('in');
+      setTimeout(function () { c.classList.add('shown'); c.classList.remove('in'); }, 700 + i * 70);
+    });
+  }
+
+  function norm(s) { return (s || '').toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').trim(); }
+
+  function apply() {
+    var q = norm(qEl.value), visible = [];
+    cards.forEach(function (c) {
+      var ok = c.getAttribute('data-tags').split(' ').indexOf(filter) > -1 &&
+               (!q || norm(c.getAttribute('data-name')).indexOf(q) > -1);
+      c.classList.toggle('hide', !ok);
+      if (ok) visible.push(c);
+    });
+    emptyEl.classList.toggle('show', visible.length === 0);
+    animateCount(visible.length);
+    reveal(visible);
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      if (t.classList.contains('active')) return;
+      tabs.forEach(function (x) { x.classList.remove('active'); });
+      t.classList.add('active');
+      t.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      filter = t.getAttribute('data-f');
+      apply();
+    });
   });
-});
 
-// WhatsApp Order Direct
-function orderApp(appName) {
-  const phone = "201002722164";
-  const message = encodeURIComponent("مرحباً، أريد شحن تطبيق: " + appName + " من متجر HYPER TOPUP");
-  window.open("https://api.whatsapp.com/send?phone=" + phone + "&text=" + message, "_blank");
-}
+  var timer;
+  qEl.addEventListener('input', function () {
+    searchBox.classList.toggle('has-text', !!qEl.value);
+    clearTimeout(timer); timer = setTimeout(apply, 160);
+  });
+  clearBtn.addEventListener('click', function () {
+    qEl.value = ''; searchBox.classList.remove('has-text'); qEl.focus(); apply();
+  });
 
-function openWhatsApp() {
-  orderApp("عام");
-}
+  cards.forEach(function (c) {
+    c.addEventListener('pointermove', function (e) {
+      var r = c.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty('--mx', (x * 100) + '%');
+      c.style.setProperty('--my', (y * 100) + '%');
+      if (e.pointerType === 'mouse' && !reduce && c.classList.contains('shown')) {
+        c.style.setProperty('--ry', ((x - .5) * 10) + 'deg');
+        c.style.setProperty('--rx', ((.5 - y) * 10) + 'deg');
+      }
+    });
+    c.addEventListener('pointerdown', function () { c.classList.add('touching'); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) {
+      c.addEventListener(ev, function () {
+        c.classList.remove('touching');
+        c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg');
+      });
+    });
+    c.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0 || reduce) return;
+      e.preventDefault();
+      var href = c.getAttribute('href');
+      document.body.classList.add('leaving');
+      setTimeout(function () { location.href = href; }, 220);
+    });
+  });
+  window.addEventListener('pageshow', function () { document.body.classList.remove('leaving'); });
+
+  window.addEventListener('scroll', function () { hdr.classList.toggle('stuck', window.scrollY > 8); }, { passive: true });
+
+  apply();
+
+  /* جزيئات ذهبية في الخلفية */
+  if (!reduce) {
+    var cv = document.getElementById('sparks'), cx = cv.getContext('2d'), W, H, P = [], running = true;
+    function size() {
+      var d = Math.min(window.devicePixelRatio || 1, 2);
+      W = cv.width = innerWidth * d; H = cv.height = innerHeight * d; cv.dataset.d = d;
+    }
+    size(); window.addEventListener('resize', size);
+    var N = innerWidth < 600 ? 26 : 46;
+    for (var i = 0; i < N; i++) P.push({
+      x: Math.random(), y: Math.random(), r: Math.random() * 1.6 + .4,
+      s: Math.random() * .00012 + .00004, a: Math.random() * Math.PI * 2, o: Math.random() * .5 + .2
+    });
+    function draw(t) {
+      if (!running) return;
+      var d = +cv.dataset.d || 1;
+      cx.clearRect(0, 0, W, H);
+      P.forEach(function (p) {
+        p.y -= p.s * 16; p.x += Math.sin(t * .0004 + p.a) * .0004;
+        if (p.y < -.02) { p.y = 1.02; p.x = Math.random(); }
+        var tw = .5 + .5 * Math.sin(t * .002 + p.a);
+        cx.beginPath();
+        cx.fillStyle = 'rgba(255,215,120,' + (p.o * tw).toFixed(3) + ')';
+        cx.arc(p.x * W, p.y * H, p.r * d, 0, 6.2832);
+        cx.fill();
+      });
+      requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+    document.addEventListener('visibilitychange', function () {
+      running = !document.hidden; if (running) requestAnimationFrame(draw);
+    });
+  }
+})();
 </script>
 
 </body>

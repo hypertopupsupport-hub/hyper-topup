@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HYPER TOPUP — الدفع بالرصيد</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#05070D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg-void:#05070d;
+  --bg-panel:#0b0e18;
+  --bg-panel-2:#0e1220;
+  --bg-input:#080b13;
+  --gold:#ffd84a;
+  --gold-deep:#c79a2e;
+  --gold-soft:rgba(255,216,74,.14);
+  --navy:#12224a;
+  --navy-bright:#2f5fd6;
+  --ink:#f4f5f9;
+  --ink-dim:#9aa0b4;
+  --ink-faint:#6b7182;
+  --border:rgba(255,255,255,.08);
+  --border-gold:rgba(255,216,74,.22);
+  --ok:#34e39a;
+  --danger:#e5646b;
+  --danger-soft:rgba(229,100,107,.12);
+  --radius-lg:18px;
+  --radius-md:14px;
+  --radius-sm:10px;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:'Almarai',Tahoma,sans-serif;
+  background:var(--bg-void);
+  color:var(--ink);
+  overflow-x:hidden;
+  background-image:
+    radial-gradient(circle at 50% -8%, rgba(255,196,40,.12), transparent 38%),
+    radial-gradient(circle at 12% 40%, rgba(47,95,214,.10), transparent 34%),
+    linear-gradient(160deg,#05070d,#090c17 55%,#05060b);
+  background-attachment:fixed;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.3;z-index:0;
+  background:repeating-linear-gradient(125deg,transparent 0 70px,rgba(255,215,80,.02) 71px 72px,transparent 73px 145px);
+}
+::selection{background:var(--gold);color:#0a0a0a}
+a{color:inherit}
+button{font-family:inherit}
+img{max-width:100%}
+
+.wrap{position:relative;z-index:1;width:min(560px,100%);margin:0 auto;padding:16px 14px 40px}
+
+.header{text-align:center;padding:14px 8px 6px}
+.brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;letter-spacing:1.5px;font-size:24px;color:var(--gold)}
+.brand .mark{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px rgba(255,216,74,.7)}
+.brand-sub{margin-top:6px;color:var(--ink-dim);font-size:13px}
+
+.rail{display:flex;align-items:center;justify-content:center;gap:6px;margin:18px 0 6px;padding:0 6px}
+.rail .node{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+.rail .dot{width:22px;height:22px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;background:var(--bg-panel-2);border:1px solid var(--border);color:var(--ink-faint);transition:all .35s ease}
+.rail .label{font-size:10.5px;color:var(--ink-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .35s ease}
+.rail .line{height:1px;flex:1;background:var(--border);transition:background .35s ease}
+.rail .node.done .dot{background:var(--gold);border-color:var(--gold);color:#0a0a0a}
+.rail .node.done .label{color:var(--ink-dim)}
+.rail .node.active .dot{border-color:var(--gold);color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+.rail .node.active .label{color:var(--ink)}
+.rail .node.done + .line{background:var(--gold-deep)}
+
+.card{
+  border:1px solid var(--border-gold);
+  background:linear-gradient(155deg,rgba(20,24,38,.9),rgba(8,11,19,.95));
+  border-radius:var(--radius-lg);
+  padding:16px;
+  margin-bottom:12px;
+  box-shadow:0 12px 32px rgba(0,0,0,.30);
+}
+.card-title{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;margin-bottom:14px;color:var(--ink)}
+.card-title .ico{font-size:16px;line-height:1}
+
+.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.info-box{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 11px}
+.info-box small{display:block;color:var(--ink-faint);font-size:11px;margin-bottom:5px}
+.info-box b{display:block;font-size:13.5px;font-weight:700;word-break:break-word}
+
+.method-row{display:flex;justify-content:space-between;align-items:center;margin-top:9px;padding:10px 12px;border-radius:var(--radius-sm);background:rgba(255,255,255,.02);border:1px solid var(--border);font-size:12.5px;color:var(--ink-dim)}
+.method-row b{color:var(--gold);font-weight:800}
+
+.amount-box{margin-top:11px;text-align:center;border-radius:var(--radius-md);padding:14px;background:linear-gradient(100deg,rgba(255,205,50,.09),rgba(255,205,50,.02));border:1px solid var(--border-gold)}
+.amount-box small{color:var(--ink-dim);font-size:12px}
+.amount-box strong{display:block;color:var(--gold);font-size:27px;font-weight:800;margin-top:4px;text-shadow:0 0 18px rgba(255,216,74,.2)}
+
+.wallet-box{
+  border-radius:var(--radius-md);
+  padding:14px;
+  background:rgba(255,216,74,.05);
+  border:1px solid var(--border-gold);
+}
+.wallet-notice{
+  font-size:14px;
+  font-weight:800;
+  color:var(--gold);
+  line-height:1.65;
+  margin-bottom:12px;
+  text-align:center;
+}
+.wallet-meta{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+.wallet-stat{
+  background:var(--bg-input);
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:10px 12px;
+}
+.wallet-stat small{display:block;font-size:11px;color:var(--ink-faint);margin-bottom:4px}
+.wallet-stat b{font-size:14px;font-weight:800;color:var(--ok)}
+.wallet-stat b.low{color:var(--danger)}
+.wallet-stat b.gold{color:var(--gold)}
+
+.wallet-alert{
+  display:none;
+  margin-top:10px;
+  padding:10px 12px;
+  border-radius:var(--radius-sm);
+  background:var(--danger-soft);
+  border:1px solid rgba(229,100,107,.35);
+  color:#ffb4b8;
+  font-size:12px;
+  font-weight:700;
+  line-height:1.6;
+}
+.wallet-alert.show{display:block}
+.wallet-topup-link{
+  display:inline-block;
+  margin-top:6px;
+  color:var(--gold);
+  font-weight:800;
+  text-decoration:underline;
+}
+
+.trust-grid{display:grid;grid-template-columns:1fr;gap:8px}
+.trust-item{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--ink-dim);padding:2px 0}
+.trust-item .tick{flex:none;color:var(--gold);font-size:13px}
+
+.pay-btn{
+  width:100%;border:0;border-radius:var(--radius-md);padding:16px;margin-top:6px;min-height:54px;
+  background:linear-gradient(135deg,#ffe16b,#eab800);color:#0a0a0a;font-size:15.5px;font-weight:800;
+  box-shadow:0 10px 26px rgba(255,201,40,.18);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;
+}
+.pay-btn:active{transform:scale(.985)}
+.pay-btn:disabled{opacity:.55;cursor:not-allowed}
+.pay-btn .spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(10,10,10,.3);border-top-color:#0a0a0a;animation:spin .8s linear infinite;display:none}
+.pay-btn.loading .spin{display:inline-block}
+.pay-btn.loading .txt::after{content:"جاري خصم المبلغ وتأكيد الطلب…"}
+.pay-btn.loading .default-txt{display:none}
+
+.footer-note{text-align:center;color:var(--ink-faint);font-size:11px;margin-top:16px;line-height:1.7}
+
+#overlay{display:none;position:fixed;inset:0;z-index:50;background:rgba(3,5,9,.97);align-items:center;justify-content:center;padding:24px}
+#overlay.show{display:flex}
+.overlay-box{width:min(430px,100%);text-align:center}
+
+.loader-ring{width:66px;height:66px;border-radius:50%;border:5px solid #242832;border-top-color:var(--gold);animation:spin 1s linear infinite;margin:0 auto 22px;box-shadow:0 0 26px rgba(255,215,70,.12)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.check-circle{display:none;width:76px;height:76px;border-radius:50%;margin:0 auto 22px;align-items:center;justify-content:center;position:relative;background:radial-gradient(circle,rgba(255,216,74,.15),transparent 70%)}
+.check-circle svg{width:76px;height:76px}
+.check-circle circle{fill:none;stroke:var(--gold);stroke-width:2.5;stroke-dasharray:220;stroke-dashoffset:220;animation:ring .5s ease forwards}
+.check-circle path{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:tick .35s ease .45s forwards}
+@keyframes ring{to{stroke-dashoffset:0}}
+@keyframes tick{to{stroke-dashoffset:0}}
+
+.error-circle{display:none;width:76px;height:76px;border-radius:50%;margin:0 auto 22px;align-items:center;justify-content:center;background:var(--danger-soft);border:2px solid var(--danger);color:var(--danger);font-size:34px}
+
+.overlay-box h2{font-size:19px;margin:0 0 9px;font-weight:800}
+.overlay-box p{color:var(--ink-dim);font-size:13px;line-height:1.7;margin:0}
+
+.tracker{margin-top:26px;text-align:right}
+.t-step{display:flex;gap:10px;align-items:flex-start;padding:9px 0;color:var(--ink-faint);font-size:12.5px}
+.t-dot{width:9px;height:9px;margin-top:3px;border-radius:50%;background:#2b303b;flex:none;transition:all .3s ease}
+.t-step.active{color:var(--ink)}
+.t-step.active .t-dot{background:var(--gold);box-shadow:0 0 10px rgba(255,215,70,.55)}
+.t-step.done{color:var(--ink-dim)}
+.t-step.done .t-dot{background:var(--gold-deep)}
+
+.overlay-order{margin-top:18px;font-size:12px;color:var(--ink-faint);background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px;display:none}
+.overlay-order b{color:var(--gold);font-weight:800;letter-spacing:.5px}
+
+.overlay-btn{display:none;margin-top:22px;border:0;border-radius:var(--radius-sm);padding:12px 28px;min-height:46px;background:var(--gold);color:#0a0a0a;font-weight:800;font-size:13.5px;cursor:pointer}
+.overlay-btn.retry{background:transparent;border:1px solid var(--border);color:var(--ink)}
+
+@media(max-width:390px){
+  .summary-grid{grid-template-columns:1fr}
+  .wallet-meta{grid-template-columns:1fr}
+}
+
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+}
+
+.custom-toast{
+  position:fixed;bottom:-100px;left:50%;transform:translateX(-50%);
+  background:#171221;border:1px solid #ff4a4a;color:#ffffff;
+  padding:12px 20px;border-radius:10px;font-size:14px;font-weight:bold;
+  display:flex;align-items:center;gap:10px;
+  box-shadow:0 5px 20px rgba(255,74,74,0.35);z-index:99999;
+  transition:all 0.4s cubic-bezier(0.68,-0.55,0.265,1.55);opacity:0;
+}
+.custom-toast.show{bottom:30px;opacity:1}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="header">
+    <div class="brand"><span class="mark"></span>HYPER TOPUP</div>
+    <div class="brand-sub">إتمام الطلب عبر رصيد المحفظة في المتجر</div>
+  </header>
+
+  <div class="rail" id="rail">
+    <div class="node done" id="railNode1"><span class="dot">١</span><span class="label">مراجعة الطلب</span></div>
+    <div class="line"></div>
+    <div class="node active" id="railNode2"><span class="dot">٢</span><span class="label">الرصيد</span></div>
+    <div class="line"></div>
+    <div class="node" id="railNode3"><span class="dot">٣</span><span class="label">التأكيد</span></div>
+  </div>
+
+  <!-- تفاصيل الطلب -->
+  <section class="card">
+    <div class="card-title"><span class="ico">📦</span>تفاصيل الطلب</div>
+    <div class="summary-grid">
+      <div class="info-box"><small>اللعبة / الخدمة</small><b id="game">—</b></div>
+      <div class="info-box"><small>الباقة</small><b id="package">—</b></div>
+      <div class="info-box"><small>معرف اللاعب / الحساب</small><b id="player">—</b></div>
+      <div class="info-box"><small>رقم الطلب</small><b id="order">يُنشأ عند التأكيد</b></div>
+    </div>
+    <div class="method-row"><span>وسيلة الدفع</span><b>رصيد المحفظة</b></div>
+    <div class="amount-box"><small>المبلغ المطلوب خصمه</small><strong id="amount">—</strong></div>
+  </section>
+
+  <!-- تأكيد الخصم من المحفظة -->
+  <section class="card">
+    <div class="card-title"><span class="ico">💰</span>تأكيد الدفع بالرصيد</div>
+
+    <div class="wallet-box">
+      <div class="wallet-notice" id="walletNotice">سيتم خصم مبلغ <span id="deductText">—</span> من محفظتك</div>
+      <div class="wallet-meta">
+        <div class="wallet-stat">
+          <small>رصيدك الحالي</small>
+          <b id="currentBalText">جاري التحقق...</b>
+        </div>
+        <div class="wallet-stat">
+          <small>المتبقي بعد الخصم</small>
+          <b class="gold" id="afterBalText">—</b>
+        </div>
+      </div>
+      <div class="wallet-alert" id="walletAlert">
+        <div id="walletAlertMsg">رصيدك الحالي غير كافٍ لإتمام هذا الطلب.</div>
+        <a class="wallet-topup-link" href="wallet.html">الذهاب إلى صفحة الرصيد لإضافة رصيد ＋</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ضمان الحق -->
+  <section class="card">
+    <div class="card-title"><span class="ico">🔒</span>ضمان وتنفيذ الطلب</div>
+    <div class="trust-grid">
+      <div class="trust-item"><span class="tick">✓</span>يتم تسجيل العملية في سجل الرصيد وسجل الطلبات تلقائيًا</div>
+      <div class="trust-item"><span class="tick">✓</span>في حال إلغاء الطلب أو تعذّر التنفيذ يُعاد رصيدك إلى محفظتك</div>
+      <div class="trust-item"><span class="tick">✓</span>تتم مراجعة وتنفيذ طلب الشحن فور تأكيد الخصم</div>
+    </div>
+  </section>
+
+  <button class="pay-btn" id="payBtn" onclick="processWalletPayment()">
+    <span class="spin"></span>
+    <span class="txt default-txt">تأكيد الدفع من الرصيد</span>
+  </button>
+
+  <div class="footer-note">HYPER TOPUP • الدفع المباشر عبر رصيد محفظة المتجر</div>
+</div>
+
+<!-- شاشة التنفيذ والنتيجة -->
+<div id="overlay">
+  <div class="overlay-box">
+
+    <div class="loader-ring" id="loader"></div>
+
+    <div class="check-circle" id="checkCircle">
+      <svg viewBox="0 0 76 76">
+        <circle cx="38" cy="38" r="34"/>
+        <path d="M24 39 L34 49 L53 27"/>
+      </svg>
+    </div>
+
+    <div class="error-circle" id="errorCircle">!</div>
+
+    <h2 id="overlayTitle">جاري خصم المبلغ من المحفظة</h2>
+    <p id="overlayText">جاري تسجيل الطلب في سجل الرصيد وسجل الطلبات، يرجى عدم إغلاق الصفحة.</p>
+
+    <div class="tracker" id="tracker">
+      <div class="t-step active" id="t1"><span class="t-dot"></span>التحقق من الرصيد وتأكيد الخصم</div>
+      <div class="t-step" id="t2"><span class="t-dot"></span>تسجيل العملية في سجل الرصيد</div>
+      <div class="t-step" id="t3"><span class="t-dot"></span>إضافة الطلب إلى سجل الطلبات</div>
+    </div>
+
+    <div class="overlay-order" id="overlayOrder">رقم طلبك: <b id="overlayOrderNum"></b></div>
+
+    <button class="overlay-btn" id="overlayBack" onclick="window.location.href='orders.html'">الانتقال إلى سجل الطلبات 📋</button>
+    <button class="overlay-btn retry" id="overlayRetry" onclick="closeOverlay()">إعادة المحاولة</button>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+const WALLET_CONFIG = {
+  walletApiUrl: "https://script.google.com/macros/s/AKfycbz6-muHZxcCTw5BYZXIQEu-4zNUnRU3YdLpS0D3CqanZyfG-7XWKT3NF9zSe7lZyG2u2w/exec",
+  sheetDbUrl: "https://sheetdb.io/api/v1/ouyhx87gxkpry",
+  loginUrl: "auth-1.html?next=" + encodeURIComponent(location.pathname.split("/").pop() + location.search)
+};
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAQnlfsncuDN2iK3VV_rEQvg4GIisWr7oc",
+  authDomain: "hyper-topup-59844.firebaseapp.com",
+  projectId: "hyper-topup-59844",
+  storageBucket: "hyper-topup-59844.firebasestorage.app",
+  messagingSenderId: "683467344388",
+  appId: "1:683467344388:web:5b32652c913051d4790351"
+};
+
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const params = new URLSearchParams(location.search);
+const rawAmount = parseFloat((params.get("amount") || params.get("price") || "").replace(/[^0-9.]/g, ""));
+const amountOk = Number.isFinite(rawAmount) && rawAmount > 0 && rawAmount <= 100000;
+const orderAmount = amountOk ? rawAmount : 0;
+
+const orderData = {
+  game: params.get("game") || "—",
+  packageName: params.get("package") || params.get("pack") || "—",
+  playerId: params.get("id") || params.get("player") || "—",
+  amount: orderAmount,
+  playerName: params.get("pname") || "",
+  orderId: "",
+  coupon: ((c) => (c && c !== "لا يوجد" ? c.trim().toUpperCase() : ""))(params.get("coupon"))
+};
+
+// رقم الطلب ثابت لنفس العملية: لو العميل عمل ريفرش أو أعاد المحاولة السيرفر مش هيخصم مرتين
+const reqKey = "hyper_pay_" + [orderData.game, orderData.packageName, orderData.playerId, orderData.amount].join("|");
+let saved = {};
+try { saved = JSON.parse(sessionStorage.getItem(reqKey) || "{}"); } catch (_) {}
+const urlOrder = /^#HYP\d{4,12}$/.test(params.get("order") || "") ? params.get("order") : "";
+orderData.orderId = urlOrder || (saved.orderId && !saved.done ? saved.orderId : "#HYP" + Date.now().toString().slice(-8));
+const saveState = d => { try { sessionStorage.setItem(reqKey, JSON.stringify({ orderId: orderData.orderId, ...d })); } catch (_) {} };
+const alreadyDone = saved.done && saved.orderId === orderData.orderId;
+
+const orderIsValid = amountOk && orderData.playerId !== "—" && orderData.packageName !== "—";
+const fmtMoney = n => Number(n || 0).toLocaleString("en-US", { maximumFractionDigits: 2 }) + " جنيه";
+
+let currentUser = null;
+let currentBalance = null;
+let submitting = false;
+
+const $ = id => document.getElementById(id);
+
+$("game").textContent = orderData.game;
+$("package").textContent = orderData.packageName;
+$("player").textContent = orderData.playerId;
+$("amount").textContent = amountOk ? fmtMoney(orderAmount) : "—";
+$("deductText").textContent = amountOk ? fmtMoney(orderAmount) : "المطلوب";
+
+function showToast(message) {
+  let toast = $("customToast");
+  let toastMsg = $("toastMsg");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.id = "customToast";
+    toast.className = "custom-toast";
+    toast.innerHTML = '<span>⚠️</span><span id="toastMsg"></span>';
+    document.body.appendChild(toast);
+    toastMsg = $("toastMsg");
+  }
+  toastMsg.textContent = message;
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 3000);
+}
+
+function renderBalanceState() {
+  const balEl = $("currentBalText");
+  const afterEl = $("afterBalText");
+  const alertBox = $("walletAlert");
+  const alertMsg = $("walletAlertMsg");
+  const btn = $("payBtn");
+
+  if (currentBalance === null) {
+    balEl.textContent = "جاري التحقق...";
+    balEl.className = "";
+    afterEl.textContent = "—";
+    btn.disabled = true;
+    return;
+  }
+
+  balEl.textContent = fmtMoney(currentBalance);
+  const enough = currentBalance >= orderAmount;
+  balEl.className = enough ? "" : "low";
+  afterEl.textContent = fmtMoney(Math.max(0, currentBalance - orderAmount));
+
+  if (!orderIsValid) {
+    alertMsg.textContent = "بيانات الطلب غير مكتملة، ارجع للمتجر واختر الباقة من جديد.";
+    alertBox.classList.add("show");
+    btn.disabled = true;
+    btn.querySelector(".default-txt").textContent = "بيانات الطلب غير مكتملة";
+    return;
+  }
+
+  if (!enough) {
+    alertMsg.textContent = "رصيدك الحالي أقل من قيمة الطلب (" + fmtMoney(orderAmount) + ").";
+    alertBox.classList.add("show");
+    btn.disabled = true;
+    btn.querySelector(".default-txt").textContent = "الرصيد غير كافٍ";
+  } else {
+    alertBox.classList.remove("show");
+    btn.disabled = false;
+    btn.querySelector(".default-txt").textContent = "تأكيد الدفع من الرصيد · " + fmtMoney(orderAmount);
+  }
+}
+
+async function callWalletApi(action, data = {}) {
+  const token = await currentUser.getIdToken();
+  const res = await fetch(WALLET_CONFIG.walletApiUrl, {
+    method: "POST",
+    body: JSON.stringify({ action, token, ...data })
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || !json || json.ok === false) {
+    throw new Error((json && json.message) || "تعذّر الاتصال بخدمة الرصيد");
+  }
+  return json.data;
+}
+
+async function loadUserBalance() {
+  if (!currentUser) return;
+  try {
+    const h = await callWalletApi("history");
+    currentBalance = Number(h && h.balance) || 0;
+  } catch (e) {
+    currentBalance = 0;
+    showToast(e.message || "تعذّر جلب رصيد المحفظة");
+  }
+  renderBalanceState();
+}
+
+function openOverlay() { $("overlay").classList.add("show"); }
+window.closeOverlay = function() {
+  $("overlay").classList.remove("show");
+  $("errorCircle").style.display = "none";
+  $("loader").style.display = "block";
+  $("overlayRetry").style.display = "none";
+  $("railNode2").classList.add("active");
+  $("railNode2").classList.remove("done");
+  $("railNode3").classList.remove("active", "done");
+};
+
+function setTrackerStep(n) {
+  for (let i = 1; i <= 3; i++) {
+    const el = $("t" + i);
+    el.classList.remove("active", "done");
+    if (i < n) el.classList.add("done");
+    if (i === n) el.classList.add("active");
+  }
+}
+
+function showSuccess(displayOrderId) {
+  $("loader").style.display = "none";
+  $("checkCircle").style.display = "flex";
+    $("overlayTitle").textContent = "تم الدفع من الرصيد بنجاح ✓";
+  $("overlayText").textContent = "تم خصم المبلغ من محفظتك وتسجيل العملية في سجل الرصيد وسجل الطلبات.";
+  $("overlayOrder").style.display = "block";
+  $("overlayOrderNum").textContent = displayOrderId;
+  $("overlayBack").style.display = "inline-block";
+  $("railNode3").classList.add("done");
+  $("railNode3").classList.remove("active");
+}
+
+function showError(message) {
+  $("loader").style.display = "none";
+  $("errorCircle").style.display = "flex";
+  $("overlayTitle").textContent = "تعذّر إتمام الدفع";
+  $("overlayText").textContent = message || "حدث خطأ أثناء الخصم أو تسجيل الطلب، أعد المحاولة.";
+  $("overlayRetry").style.display = "inline-block";
+}
+
+function burnCoupon(code) {
+  if (!code) return;
+  try {
+    const used = JSON.parse(localStorage.getItem("hyper_used_coupons") || "[]");
+    if (!used.includes(code)) {
+      used.push(code);
+      localStorage.setItem("hyper_used_coupons", JSON.stringify(used));
+    }
+  } catch (_) {}
+}
+
+window.processWalletPayment = async function() {
+  if (submitting || !orderIsValid || !currentUser) return;
+  if (currentBalance === null || currentBalance < orderAmount) {
+    showToast("رصيدك الحالي غير كافٍ لإتمام الطلب");
+    return;
+  }
+
+  submitting = true;
+  const payBtn = $("payBtn");
+  payBtn.classList.add("loading");
+  payBtn.disabled = true;
+
+  $("railNode2").classList.add("done");
+  $("railNode2").classList.remove("active");
+  $("railNode3").classList.add("active");
+
+  openOverlay();
+  setTrackerStep(1);
+  $("overlayTitle").textContent = "جاري خصم المبلغ من المحفظة";
+  $("overlayText").textContent = "جاري التحقق من الرصيد وتنفيذ الخصم، يرجى عدم إغلاق الصفحة.";
+
+  let ok = false;
+  try {
+    // الخصم الفعلي: السيرفر بيحسب السعر بنفسه، بيخصم، بيسجل في سجل الرصيد، وبيبعت إشعار تليجرام
+    const walletRes = await callWalletApi("create_order", {
+      requestId: orderData.orderId,
+      game: orderData.game,
+      package: orderData.packageName,
+      playerId: orderData.playerId,
+      playerName: orderData.playerName,
+      amount: String(orderData.amount),
+      coupon: orderData.coupon
+    });
+    const cleanOrderId = String((walletRes && walletRes.orderId) || orderData.orderId).replace("#", "");
+    const displayOrderId = "#" + cleanOrderId;
+    $("order").textContent = displayOrderId;
+
+    if (walletRes && typeof walletRes.balance !== "undefined") {
+      currentBalance = Number(walletRes.balance) || 0;
+    } else {
+      currentBalance = Math.max(0, currentBalance - orderAmount);
+    }
+    renderBalanceState();
+
+    setTrackerStep(2);
+    $("overlayTitle").textContent = "تم تسجيل العملية في سجل الرصيد";
+    $("overlayText").textContent = "جاري تسجيل الطلب في سجل الطلبات...";
+
+    saveState({ done: true });
+    burnCoupon(orderData.coupon);
+
+    // 2. تسجيل الطلب في سجل الطلبات (SheetDB + التخزين المحلي لـ orders.html)
+    setTrackerStep(3);
+    const now = new Date();
+    const pad = n => String(n).padStart(2, "0");
+    const formattedDate = `${now.getFullYear()}/${now.getMonth() + 1}/${now.getDate()} ${now.getHours()}:${pad(now.getMinutes())}`;
+
+    try {
+      await fetch(WALLET_CONFIG.sheetDbUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          data: [{
+            "ID": orderData.playerId,
+            "Customer": currentUser.email || currentUser.uid,
+            "Game": `${orderData.game} - ${orderData.packageName}`,
+            "Amount": String(orderData.amount),
+            "Status": "⏳ قيد المراجعة",
+            "Date": formattedDate,
+            "Method": "رصيد المحفظة",
+            "Coupon": orderData.coupon || "بدون كود خصم",
+            "OrderID": displayOrderId,
+            "UserUID": currentUser.uid
+          }]
+        })
+      });
+    } catch (sheetErr) {
+      console.error("فشل التسجيل في الشيت:", sheetErr);
+    }
+
+    try {
+      const userOrders = JSON.parse(localStorage.getItem("hyper_user_orders") || "[]");
+      userOrders.push({
+        orderID: cleanOrderId,
+        game: `${orderData.game} - ${orderData.packageName}`,
+        amount: String(orderData.amount),
+        playerID: orderData.playerId,
+        method: "رصيد المحفظة",
+        status: "⏳ قيد المراجعة",
+        date: now.toLocaleString("ar-EG"),
+        userUID: currentUser.uid
+      });
+      localStorage.setItem("hyper_user_orders", JSON.stringify(userOrders));
+    } catch (storeErr) {
+      console.error("تعذّر حفظ الطلب محلياً:", storeErr);
+    }
+
+    ok = true;
+    showSuccess(displayOrderId);
+  } catch (err) {
+    console.error("Wallet payment error:", err);
+    showError(err && err.message ? err.message : "تعذّر إتمام الدفع من الرصيد.");
+    saveState({});
+  } finally {
+    payBtn.classList.remove("loading");
+    if (!ok) {
+      submitting = false;
+      renderBalanceState();
+    }
+  }
+};
+
+onAuthStateChanged(auth, async (u) => {
+  if (!u) {
+    location.href = WALLET_CONFIG.loginUrl;
+    return;
+  }
+  currentUser = u;
+  await loadUserBalance();
+  if (alreadyDone) {
+    submitting = true; $("payBtn").disabled = true; openOverlay();
+    $("order").textContent = orderData.orderId; showSuccess(orderData.orderId);
+  }
+});
+</script>
+<script src="guard.js?v=1"></script>
+<script src="store-status.js"></script>
+</body>
+</html>
